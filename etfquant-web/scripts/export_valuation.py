@@ -124,7 +124,14 @@ def main():
             qall = g["quantile_all"].dropna()
             # 源自带分位优先，否则自算
             pct = float(qall.iloc[-1]) if not qall.empty else (float(q10.iloc[-1]) if not q10.empty else float((v <= latest).mean() * 100))
-            name, unit, hic = LABELS.get(ind, (ind, "", False))
+            # 个股等未配置 LABELS 的指标，优先用入库时的中文 name；单位按 PE/PB 后缀推断
+            if ind in LABELS:
+                name, unit, hic = LABELS[ind]
+            else:
+                db_name = str(g["name"].iloc[0]) if "name" in g.columns else ind
+                name = db_name or ind
+                unit = "倍" if (ind.startswith("StockPE") or ind.startswith("StockPB")) else ""
+                hic = False
             plabel, pcolor = pos_label(pct, hic)
             snapshot.append(dict(indicator=ind, name=name, grp=g["grp"].iloc[0], unit=unit,
                                  date=g["date"].iloc[-1], value=round(latest, 4),
