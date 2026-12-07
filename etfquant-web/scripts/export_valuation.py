@@ -172,8 +172,8 @@ def main():
     except Exception:
         pass
 
-    # ---- 流动性/资金流/ERP（market_flow）----
-    flow = dict(erp={}, bond={}, north={}, ff={})
+    # ---- 流动性/资金流/ERP/综合打分（market_flow）----
+    flow = dict(erp={}, bond={}, north={}, ff={}, score={})
     try:
         mf = query_df("SELECT * FROM market_flow")
         if not mf.empty:
@@ -197,8 +197,31 @@ def main():
                         flow["north"][ind] = item
                     elif grp == "flow":
                         flow["ff"][ind] = item
+                    elif grp == "score":
+                        # 打分序列不抽样，保留全量日频（18870行≈3指标x6290日，JSON可承受）
+                        item = dict(name=ig["name"].iloc[-1],
+                                    dates=ig["date"].tolist(),
+                                    values=[None if pd.isna(x) else round(float(x), 2) for x in ig["v1"]])
+                        flow["score"][ind] = item
     except Exception as e:
         print(f"WARN: market_flow 导出失败: {e}")
+
+    # 综合打分判定文案（与 composite_score.py 口径一致）
+    try:
+        sc = flow["score"]
+        if "Score_MidCheap" in sc and "Score_ShortCrowd" in sc:
+            mv = sc["Score_MidCheap"]["values"][-1] / 100
+            sv = sc["Score_ShortCrowd"]["values"][-1] / 100
+            if mv > 0.7 and sv < 0.6: verdict, vtag = "底部区：便宜且不拥挤，战略建仓区", "buy"
+            elif mv > 0.7: verdict, vtag = "便宜但拥挤：等待短期回调再建仓", "wait"
+            elif mv > 0.4: verdict, vtag = "中性区", "neutral"
+            else: verdict, vtag = "偏贵区：控制仓位", "sell"
+            flow["scoreVerdict"] = dict(text=verdict, tag=vtag,
+                                        mid=round(mv * 100, 1), short=round(sv * 100, 1),
+                                        composite=sc.get("Score_Composite", {}).get("values", [None])[-1],
+                                        date=sc["Score_MidCheap"]["dates"][-1])
+    except Exception as e:
+        print(f"WARN: scoreVerdict 生成失败: {e}")
 
     from datetime import datetime
     out = dict(updated=datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -206,7 +229,7 @@ def main():
     p = DATA / "valuation.json"
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"导出 {p}: {len(snapshot)} 指标, {len(series)} 序列, {len(quotes)} 指数行情, "
-          f"ERP {len(flow['erp'])}/国债 {len(flow['bond'])}/北向 {len(flow['north'])}/资金流 {len(flow['ff'])}, "
+          f"ERP {len(flow['erp'])}/国债 {len(flow['bond'])}/北向 {len(flow['north'])}/资金流 {len(flow['ff'])}/打分 {len(flow['score'])}, "
           f"{round(p.stat().st_size/1e6,2)}MB")
 
 

@@ -91,6 +91,14 @@
   </div>
 
   <div class="card">
+    <h2 style="margin-top:0">🧭 综合顶底打分 <span class="muted-small">中期便宜分(全A PB/破净率/ERP/股息率 扩展分位均值) × 短期拥挤(拥挤度)；0-100 越高越接近底部；分位均截至当日扩展窗口，无未来函数</span></h2>
+    <div id="scoreVerdict" style="margin:8px 0 4px"></div>
+    <div class="grid-v" id="scoreCards"></div>
+    <div id="scoreChart" class="chart"></div>
+    <div class="muted-small" style="margin-top:6px">有效性：打分分桶 vs 未来1年沪深300收益（2008 起样本内验证）—— 0-20 分:-34.5% / 20-40:-9.5% / 40-60:+0.9% / 60-80:+13.2% / 80-100:+17.2%，单调。样内验证非样本外，仅供参考。</div>
+  </div>
+
+  <div class="card">
     <h2 style="margin-top:0">🎯 市场情绪快照</h2>
     <div id="activity"></div>
   </div>
@@ -242,6 +250,49 @@ function renderFlowChart() {
   }, true);
   document.getElementById('ffDesc').textContent = '红=净流入 绿=净流出｜当日主力大幅流出后常见惯性下跌，仅作情绪参考';
 }
+let scoreChart = null;
+function renderScore() {
+  const flow = D.flow || {};
+  const sc = flow.score || {};
+  const v = flow.scoreVerdict;
+  if (!sc.Score_Composite) { document.getElementById('scoreCards').innerHTML='<div class="muted-small">暂无打分数据（跑 scripts/composite_score.py）</div>'; return; }
+  const tagColor = v && v.tag === 'buy' ? 'var(--up, #c0392b)' : v && v.tag === 'sell' ? 'var(--down, #1e8e5a)' : '#b8860b';
+  document.getElementById('scoreVerdict').innerHTML = v ?
+    `<div style="font-size:15px;font-weight:600;color:${tagColor}">${esc(v.text)}</div>
+     <div class="muted-small">综合 ${v.composite} 分 @ ${v.date} ｜ 中期便宜 ${v.mid} / 短期拥挤 ${v.short}</div>` : '';
+  const comps = [
+    ['Score_MidCheap', '中期便宜分', '越高越接近底部（估值/ERP/破净率/股息率）'],
+    ['Score_ShortCrowd', '短期拥挤分', '越高越拥挤（顶部特征）'],
+    ['Score_Composite', '综合打分', '便宜分 × 拥挤调节'],
+  ];
+  document.getElementById('scoreCards').innerHTML = comps.filter(c => sc[c[0]]).map(([k, nm, tip]) => {
+    const s = sc[k]; const vals = s.values.filter(x => x != null);
+    const cur = vals[vals.length-1];
+    const col = k === 'Score_ShortCrowd' ? (cur >= 70 ? 'high' : cur <= 30 ? 'low' : 'mid')
+                                          : (cur >= 70 ? 'low' : cur <= 30 ? 'high' : 'mid');
+    const pos = {low:'偏底部', high:'偏顶部', mid:'中性'}[col];
+    return `<div class="vcard"><div class="nm">${nm}</div><div class="vl">${num(cur,1)}<span class="u"> /100</span></div><div class="bar"><i class="${col}" style="width:${cur}%"></i></div><div class="ft"><span class="pos-${col}">${pos}</span><span>${s.dates[s.dates.length-1]}</span></div><div class="muted-small" style="margin-top:3px">${tip}</div></div>`;
+  }).join('');
+  if (!scoreChart) scoreChart = echarts.init(document.getElementById('scoreChart'));
+  const mk = k => { const s = sc[k]; return s ? s.values.map(x => x == null ? null : x) : []; };
+  const dates = sc.Score_Composite.dates;
+  scoreChart.setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['中期便宜分', '短期拥挤分', '综合打分'], textStyle: { fontSize: 11 } },
+    grid: { left: 45, right: 20, top: 30, bottom: 55 },
+    dataZoom: [{ type: 'slider', height: 16, bottom: 8 }, { type: 'inside' }],
+    xAxis: { type: 'category', data: dates },
+    yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}' } },
+    series: [
+      { name: '中期便宜分', type: 'line', data: mk('Score_MidCheap'), showSymbol: false, lineStyle: { width: 1.5, color: '#3b82f6' } },
+      { name: '短期拥挤分', type: 'line', data: mk('Score_ShortCrowd'), showSymbol: false, lineStyle: { width: 1.5, color: '#f59e0b' } },
+      { name: '综合打分', type: 'line', data: mk('Score_Composite'), showSymbol: false, lineStyle: { width: 2.5, color: '#e05e5e' },
+        markLine: { silent: true, symbol: 'none', data: [
+          { yAxis: 80, lineStyle: { color: '#c0392b', type: 'dashed' }, label: { formatter: '80 底部区', position: 'insideEndTop', fontSize: 10 } },
+          { yAxis: 20, lineStyle: { color: '#1e8e5a', type: 'dashed' }, label: { formatter: '20 顶部区', position: 'insideEndTop', fontSize: 10 } } ] } },
+    ]
+  }, true);
+}
 function renderErp() {
   const flow = D.flow || {};
   const erp = flow.erp || {};
@@ -306,9 +357,9 @@ async function main() {
     relMode='scatter'; document.getElementById('btnScatter').classList.add('on'); document.getElementById('btnLine').classList.remove('on');
     document.getElementById('relChart').style.display='none'; document.getElementById('scatterChart').style.display='block'; scatterChart && scatterChart.resize();
   };
-  renderRel(); renderQuote(); renderErp(); renderFlow(); renderActivity();
+  renderRel(); renderQuote(); renderErp(); renderFlow(); renderScore(); renderActivity();
   document.getElementById('ffSel').onchange = renderFlowChart;
-  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); erpChart&&erpChart.resize(); ffChart&&ffChart.resize(); });
+  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); erpChart&&erpChart.resize(); ffChart&&ffChart.resize(); scoreChart&&scoreChart.resize(); });
 }
 main().catch(e => document.body.insertAdjacentHTML('beforeend', `<div class="wrap"><div class="warn">加载失败：${e.message}（请通过本地 HTTP 服务访问）</div></div>`));
 initNav('valuation.html');
