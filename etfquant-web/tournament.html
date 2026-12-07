@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>全池策略锦标赛 - ETFOuant</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <h1>🏆 全池策略锦标赛总览</h1>
+  <div class="sub">63 ETF + 101 个股 × 10 候选策略（60min · 约 1 年窗口）· 按收益/回撤比选冠军</div>
+  <div class="warn">📌 <b>方法与诚实声明：</b>每个标的从 23 个候选策略中按<b>收益/回撤比</b>选出冠军（样本内选择，存在选择偏差——冠军超额是"事后挑最优"的结果，用于回答"什么品种配什么策略"，不能当作真实可实现的 alpha；实盘需样本外验证）。</div>
+  <div class="grid kpi4" id="kpis"></div>
+  <div class="card">
+    <h2 style="margin-top:0">🥇 冠军策略分布</h2>
+    <table id="dist"><thead><tr><th class="l">策略家族</th><th>夺冠数</th><th>占比</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">📋 全部标的</h2>
+    <div class="toolbar">
+      <input type="text" id="q" placeholder="搜索代码 / 名称…">
+      <select id="kind"><option value="">全部类型</option><option>ETF</option><option>个股</option></select>
+      <span id="count" class="sub"></span>
+    </div>
+    <table id="tbl"><thead><tr>
+      <th>类</th><th>代码</th><th class="l">名称</th><th>冠军</th><th>收益</th><th>B&H</th><th>超额</th><th>回撤</th><th>收益/回撤</th><th>成交</th><th>报告</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+  <div class="note">⚠️ 仅供研究学习，不构成投资建议。数据：Baostock → 本地 MySQL（官方 preclose 校验层）；引擎统一口径（收盘决策→次开成交、手续费、T+1、无未来函数）。</div>
+</div>
+<script src="assets/app.js?v=20261207b"></script>
+<script>
+initNav("tournament.html");
+
+let ROWS = [];
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const kind = document.getElementById("kind").value;
+  const rows = ROWS.filter(r =>
+    (!kind || r.kind === kind) &&
+    (!q || r.code.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q)));
+  document.getElementById("count").textContent = `${rows.length} 个标的`;
+  document.querySelector("#tbl tbody").innerHTML = rows.map(r => {
+    if (!r.winner) return `<tr><td>${r.kind}</td><td>${r.code}</td><td class="l">${esc(r.name)}</td><td colspan="7" style="color:#6b7280">${esc(r.note || "")}</td></tr>`;
+    return `<tr><td>${r.kind}</td><td>${r.code}</td><td class="l"><a href="symbol.html?code=${r.code}">${esc(r.name)}</a></td>
+      <td>${famBadge(FAMILY_OF[r.winner] || "")} <small>${r.winner}</small></td>
+      <td>${pct(r.ret)}</td><td>${pct(r.bh)}</td><td><b>${pct(r.excess)}</b></td>
+      <td>${pct(r.dd)}</td><td>${num(r.rdd)}</td><td>${r.trades ?? ""}</td>
+      <td><a href="symbol.html?code=${r.code}">详情</a></td></tr>`;
+  }).join("");
+}
+async function main() {
+  ROWS = await getJSON("data/tournament_summary.json");
+  const valid = ROWS.filter(r => r.winner);
+  const etf = valid.filter(r => r.kind === "ETF");
+  const stk = valid.filter(r => r.kind === "个股");
+  const ex = valid.map(r => r.excess).sort((a, b) => a - b);
+  const med = ex[Math.floor(ex.length / 2)];
+  document.getElementById("kpis").innerHTML = [
+    ["覆盖标的", `${valid.length}（ETF ${etf.length} / 个股 ${stk.length}）`],
+    ["冠军跑赢 B&H", `${valid.filter(r => r.excess > 0).length} / ${valid.length}`],
+    ["超额中位", pct(med)],
+    ["ETF / 个股 超额中位", `${pct(etf.length ? median(etf.map(r=>r.excess)) : null)} / ${pct(stk.length ? median(stk.map(r=>r.excess)) : null)}`],
+  ].map(([l, v]) => `<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join("");
+  function median(a) { const s = [...a].sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; }
+
+  const dist = {};
+  valid.forEach(r => { const f = FAMILY_OF[r.winner] || r.winner; dist[f] = (dist[f] || 0) + 1; });
+  const distRows = Object.entries(dist).sort((a, b) => b[1] - a[1]);
+  document.querySelector("#dist tbody").innerHTML = distRows.map(([f, n]) =>
+    `<tr><td class="l">${famBadge(f)} </td><td>${n}</td><td>${(n / valid.length * 100).toFixed(0)}%</td></tr>`).join("");
+
+  ["q", "kind"].forEach(id =>
+    document.getElementById(id).addEventListener(id === "q" ? "input" : "change", render));
+  render();
+}
+main().catch(e => alert("加载失败：" + e.message));
+</script>
+</body>
+</html>

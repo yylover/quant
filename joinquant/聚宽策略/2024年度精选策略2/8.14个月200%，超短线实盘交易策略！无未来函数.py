@@ -22,7 +22,7 @@ def initialize(context):
     # 设置交易成本万分之三
     set_order_cost(OrderCost(open_tax=0, close_tax=0.001, open_commission=0.0003, close_commission=0.0003, close_today_commission=0, min_commission=5),type='fund')
     # 股票购买限制
-    g.buy_stock_limit = 1
+    g.buy_stock_limit = 3
 
 ## 开盘前运行函数
 def before_trading_start(context):

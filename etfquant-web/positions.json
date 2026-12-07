@@ -1,0 +1,11 @@
+{
+  "_说明": "回本跟踪持仓配置。cost=每股成本价（同花顺-资产页可查'成本价'），qty=持仓份额。填好后运行 scripts/export_track.py 即可在 track.html 看到盈亏与回本进度；留 null 则只显示风险/机会/接回计划。",
+  "positions": [
+    { "code": "sz.159558", "cost": null, "qty": null },
+    { "code": "sz.159952", "cost": null, "qty": null },
+    { "code": "sh.512760", "cost": null, "qty": null },
+    { "code": "sh.513050", "cost": null, "qty": null },
+    { "code": "sh.588000", "cost": null, "qty": null },
+    { "code": "sh.588170", "cost": null, "qty": null }
+  ]
+}

@@ -1,0 +1,1004 @@
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[1/164] sh.513650 标普500ETF南方 冠军=turtle_55_20 超额=+1.7% (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[2/164] sz.159941 纳指ETF广发 冠军=squeeze_20_60 超额=+3.6% (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[3/164] sh.513290 纳指生物ETF汇添富 冠军=rsi_rev_14 超额=-8.1% (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[4/164] sz.159792 港股通互联网富国 冠军=pv_macd 超额=+50.3% (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[5/164] sh.513120 港股创新药广发 冠军=squeeze_20_60 超额=+13.6% (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[6/164] sh.513050 中概互联网易方达 冠军=llt_trend_a10 超额=+45.1% (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[7/164] sh.513310 中韩半导体华泰柏瑞 冠军=ma55_rev 超额=+22.7% (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[8/164] sh.513090 香港证券ETF易方达 冠军=ma55_rev_wide 超额=+30.7% (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[9/164] sh.513530 港股通红利ETF华泰柏瑞 冠军=vol_break_60 超额=+14.9% (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[10/164] sh.513350 标普油气ETF富国 冠军=llt_trend_a20 超额=+52.1% (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[11/164] sh.513750 港股通非银ETF广发 冠军=pv_macd 超额=+34.1% (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[12/164] sz.159570 港股通创新药汇添富 冠军=llt_trend_a20 超额=+25.5% (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[13/164] sh.513010 恒生科技ETF易方达 冠军=squeeze_20_60 超额=+43.6% (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[14/164] sh.512480 半导体ETF国联安 冠军=llt_trend_a10 超额=+29.0% (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[15/164] sh.512760 芯片ETF国泰 冠军=ma55_rev 超额=+36.7% (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[16/164] sz.159995 芯片ETF华夏 冠军=llt_trend_a10 超额=+34.6% (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[17/164] sh.588170 科创半导体华夏 冠军=vol_break_60 超额=+23.0% (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[18/164] sh.588200 科创芯片ETF嘉实 冠军=squeeze_20_60 超额=+2.6% (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[19/164] sz.159558 半导体设备易方达 冠军=vol_break_60 超额=+26.9% (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[20/164] sh.515980 人工智能ETF华富 冠军=ma55_rev 超额=+30.0% (21s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[21/164] sh.588760 科创AI广发 冠军=ma55_rev 超额=+43.9% (22s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[22/164] sz.159852 软件ETF嘉实 冠军=rsi_rev_14 超额=+53.4% (23s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[23/164] sz.159732 消费电子ETF华夏 冠军=redlow_30_120 超额=+39.2% (24s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[24/164] sh.562950 消费电子ETF易方达 冠军=redlow_40_120 超额=+41.2% (25s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[25/164] sh.515880 通信ETF国泰 冠军=redlow_30_120 超额=+36.5% (26s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[26/164] sh.515400 大数据ETF富国 冠军=llt_trend_a10 超额=+28.3% (27s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[27/164] sz.159851 金融科技ETF华宝 冠军=bs_gate 超额=+40.5% (28s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[28/164] sh.516510 云计算ETF易方达 冠军=rsi_rev_14 超额=+57.0% (29s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[29/164] sz.159530 机器人ETF易方达 冠军=bs_gate 超额=+48.8% (30s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[30/164] sz.159869 游戏ETF华夏 冠军=bs_gate 超额=+35.6% (31s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[31/164] sh.512980 传媒ETF广发 冠军=bs_gate 超额=+42.9% (32s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[32/164] sz.159865 养殖ETF国泰 冠军=squeeze_20_60 超额=+16.7% (33s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[33/164] sh.517520 黄金股ETF永赢 冠军=squeeze_20_60 超额=+34.6% (34s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[34/164] sz.159934 黄金ETF易方达 冠军=turtle_55_20 超额=+28.1% (35s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[35/164] sh.512660 军工ETF国泰 冠军=ma55_rev 超额=+39.2% (36s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[36/164] sh.512710 军工龙头ETF富国 冠军=pv_macd 超额=+17.5% (37s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[37/164] sz.159766 旅游ETF富国 冠军=turtle_55_20 超额=+36.3% (38s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[38/164] sz.159928 消费ETF汇添富 冠军=redlow_60_150 超额=+20.2% (39s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[39/164] sh.515170 食品饮料ETF华夏 冠军=bs_gate 超额=+22.1% (40s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[40/164] sz.159227 航空航天ETF华夏 冠军=rsi_rev_14 超额=+39.4% (41s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[41/164] sz.159755 电池ETF广发 冠军=bs_gate 超额=+37.7% (42s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[42/164] sh.516160 新能源ETF南方 冠军=squeeze_20_60 超额=+37.9% (43s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[43/164] sh.516120 化工ETF富国 冠军=ma55_rev_wide 超额=+23.9% (44s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[44/164] sz.159326 电网设备ETF华夏 冠军=turtle_55_20 超额=+15.9% (45s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[45/164] sh.510950 上证50ETF广发 冠军=dip_trail_3_4 超额=+10.5% (46s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[46/164] sh.588000 科创50ETF华夏 冠军=ma55_rev 超额=+41.5% (47s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[47/164] sh.588080 科创50ETF易方达 冠军=ma55_rev 超额=+43.1% (48s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[48/164] sh.588220 科创100ETF鹏华 冠军=turtle_55_20 超额=+31.3% (49s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[49/164] sz.159952 创业板ETF广发 冠军=squeeze_20_60 超额=+30.2% (50s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[50/164] sz.159915 创业板ETF易方达 冠军=squeeze_20_60 超额=+29.9% (51s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[51/164] sz.159681 创业板50鹏华 冠军=redlow_60_150 超额=+46.9% (52s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[52/164] sz.159845 中证1000ETF华夏 冠军=ma55_rev 超额=+33.4% (53s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[53/164] sh.512890 红利低波华泰柏瑞 冠军=ma55_rev 超额=+2.5% (54s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[54/164] sh.515450 红利低波50南方 冠军=pv_macd 超额=-4.4% (56s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[55/164] sh.515180 红利ETF易方达 冠军=dip_trail_3_4 超额=+10.1% (57s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[56/164] sh.515220 煤炭ETF国泰 冠军=llt_trend_a10 超额=+6.0% (58s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[57/164] sz.159611 电力ETF广发 冠军=ma55_rev_wide 超额=+10.0% (59s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[58/164] sh.512800 银行ETF华宝 冠军=ma55_rev 超额=+1.8% (60s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[59/164] sh.512400 有色金属南方 冠军=turtle_55_20 超额=+31.5% (61s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[60/164] sh.516650 有色金属华夏 冠军=squeeze_20_60 超额=+38.9% (62s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[61/164] sh.512170 医疗ETF华宝 冠军=rsi_rev_14 超额=+20.2% (63s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[62/164] sh.512690 酒ETF鹏华 冠军=bs_gate 超额=+24.6% (64s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[63/164] sh.511380 可转债ETF博时 冠军=dip_trail_2_3 超额=+17.7% (65s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[64/164] sh.601398 工商银行 冠军=turtle_55_20 超额=-85.3% (73s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[65/164] sh.600036 招商银行 冠军=squeeze_20_60 超额=-25.9% (80s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[66/164] sh.601318 中国平安 冠军=squeeze_20_60 超额=+78.4% (87s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[67/164] sh.601628 中国人寿 冠军=bs_gate 超额=+55.6% (95s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[68/164] sh.601601 中国太保 冠军=bs_gate 超额=+33.0% (102s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[69/164] sh.600030 中信证券 冠军=squeeze_20_60 超额=+58.6% (109s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[70/164] sh.601066 中信建投 冠军=vol_break_60 超额=+90.2% (117s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[71/164] sz.300059 东方财富 冠军=ma_wide_60_120 超额=+206.1% (124s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[72/164] sh.601857 中国石油 冠军=vol_break_60 超额=-52.6% (131s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[73/164] sh.600938 中国海油 冠军=ma_wide_80_150 超额=-116.9% (136s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[74/164] sh.601088 中国神华 冠军=dip_trail_2_3 超额=-106.8% (144s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[75/164] sh.601225 陕西煤业 冠军=dip_trail_2_3 超额=-70.6% (151s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[76/164] sh.601898 中煤能源 冠军=ma_wide_60_120 超额=+39.2% (158s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[77/164] sh.601899 紫金矿业 冠军=dip_trail_3_4 超额=-166.7% (165s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[78/164] sh.603993 洛阳钼业 冠军=pv_macd 超额=-4.5% (172s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[79/164] sh.600362 江西铜业 冠军=pv_macd 超额=+69.6% (180s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[80/164] sh.601600 中国铝业 冠军=vol_break_60 超额=-50.2% (187s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[81/164] sz.000807 云铝股份 冠军=llt_trend_a10 超额=+192.7% (194s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[82/164] sz.000792 盐湖股份 冠军=rsi_rev_14 超额=+86.3% (200s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[83/164] sz.000408 藏格矿业 冠军=llt_trend_a20 超额=-118.7% (208s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[84/164] sh.603799 华友钴业 冠军=ma_wide_60_120 超额=+369.9% (215s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[85/164] sh.600900 长江电力 冠军=redlow_60_150 超额=-61.7% (223s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[86/164] sz.003816 中国广核 冠军=ma_wide_40_120 超额=+20.3% (230s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[87/164] sh.600941 中国移动 冠军=ma55_rev_wide 超额=-95.4% (235s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[88/164] sh.601728 中国电信 冠军=ma_wide_60_120 超额=-2.7% (241s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[89/164] sz.300750 宁德时代 冠军=ma_wide_60_120 超额=+182.5% (248s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[90/164] sz.300014 亿纬锂能 冠军=vol_break_60 超额=+101.7% (255s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[91/164] sz.300274 阳光电源 冠军=ma_wide_60_120 超额=+454.8% (262s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[92/164] sh.605117 德业股份 冠军=dip_trail_3_4 超额=+283.9% (268s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[93/164] sz.300124 汇川技术 冠军=redlow_60_150 超额=+59.6% (275s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[94/164] sh.600089 特变电工 冠军=dip_trail_2_3 超额=+46.7% (283s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[95/164] sz.002028 思源电气 冠军=ma_wide_80_150 超额=-289.5% (290s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[96/164] sh.600309 万华化学 冠军=ma_wide_80_150 超额=+173.3% (297s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[97/164] sz.002648 卫星化学 冠军=llt_trend_a20 超额=-98.0% (304s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[98/164] sh.600346 恒力石化 冠军=llt_trend_a10 超额=+84.5% (311s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[99/164] sh.600989 宝丰能源 冠军=ma55_rev_wide 超额=+45.2% (318s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[100/164] sz.002001 新和成 冠军=redlow_30_120 超额=-13.4% (326s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[101/164] sh.600176 中国巨石 冠军=ma_wide_60_120 超额=+73.9% (333s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[102/164] sz.000708 中信特钢 冠军=vol_break_60 超额=+29.0% (340s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[103/164] sh.600519 贵州茅台 冠军=llt_trend_a20 超额=+109.9% (347s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[104/164] sz.000858 五粮液 冠军=llt_trend_a10 超额=+291.4% (354s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[105/164] sh.603369 今世缘 冠军=llt_trend_a10 超额=+140.2% (362s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[106/164] sh.600887 伊利股份 冠军=rsi_rev_14 超额=-3.6% (370s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[107/164] sz.000729 燕京啤酒 冠军=llt_trend_a10 超额=+150.0% (378s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[108/164] sh.603605 珀莱雅 冠军=rsi_rev_14 超额=+72.0% (386s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[109/164] sz.002032 苏泊尔 冠军=ma_wide_60_120 超额=+117.9% (394s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[110/164] sh.600398 海澜之家 冠军=bs_gate 超额=+98.3% (401s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[111/164] sz.002867 周大生 冠军=pv_macd 超额=+75.4% (409s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[112/164] sz.300972 万辰集团 冠军=dip_trail_3_4 超额=+131.7% (415s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[113/164] sh.603444 吉比特 冠军=squeeze_20_60 超额=+50.3% (422s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[114/164] sh.600276 恒瑞医药 冠军=rsi_rev_14 超额=+87.9% (430s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[115/164] sz.300760 迈瑞医疗 冠军=rsi_rev_14 超额=+99.5% (437s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[116/164] sh.603259 药明康德 冠军=dip_trail_3_4 超额=+264.0% (445s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[117/164] sz.300573 兴齐眼药 冠军=squeeze_20_60 超额=+2.4% (452s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[118/164] sh.688578 艾力斯 冠军=dip_trail_3_4 超额=+244.9% (459s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[119/164] sh.688278 特宝生物 冠军=rsi_rev_14 超额=+122.8% (466s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[120/164] sz.000513 丽珠集团 冠军=rsi_rev_14 超额=+96.2% (473s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[121/164] sh.688336 三生国健 冠军=vol_break_60 超额=+110.4% (480s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[122/164] sh.600299 安迪苏 冠军=bs_gate 超额=+60.8% (488s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[123/164] sz.002594 比亚迪 冠军=ma_wide_80_150 超额=-25.1% (495s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[124/164] sh.600066 宇通客车 冠军=redlow_60_150 超额=-3.1% (502s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[125/164] sh.600741 华域汽车 冠军=ma55_rev 超额=+60.0% (510s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[126/164] sh.603129 春风动力 冠军=redlow_40_120 超额=-63.9% (517s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[127/164] sz.002472 双环传动 冠军=llt_trend_a20 超额=+33.8% (525s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[128/164] sh.600150 中国船舶 冠军=rsi_rev_14 超额=-30.3% (532s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[129/164] sh.603699 纽威股份 冠军=llt_trend_a20 超额=-1.3% (540s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[130/164] sz.002690 美亚光电 冠军=ma55_rev 超额=+64.2% (547s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[131/164] sz.000333 美的集团 冠军=rsi_rev_14 超额=-51.8% (554s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[132/164] sz.000651 格力电器 冠军=rsi_rev_14 超额=+66.7% (562s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[133/164] sz.002415 海康威视 冠军=squeeze_20_60 超额=+0.2% (569s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[134/164] sz.002475 立讯精密 冠军=ma_wide_60_120 超额=+62.4% (577s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[135/164] sh.601138 工业富联 冠军=redlow_40_120 超额=+601.0% (584s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[136/164] sz.300308 中际旭创 冠军=redlow_60_150 超额=+1235.7% (592s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[137/164] sz.300502 新易盛 冠军=llt_trend_a20 超额=+8086.1% (599s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[138/164] sh.688825 长鑫科技 冠军=ma_wide_40_120 超额=+21.4% (599s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[139/164] sh.688981 中芯国际 冠军=ma55_rev 超额=+111.0% (606s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[140/164] sz.002371 北方华创 冠军=dip_trail_2_3 超额=+255.7% (614s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[141/164] sh.688012 中微公司 冠军=llt_trend_a10 超额=+106.5% (621s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[142/164] sh.603893 瑞芯微 冠军=llt_trend_a10 超额=+3325.5% (628s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[143/164] sh.688019 安集科技 冠军=dip_trail_3_4 超额=-43.1% (635s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[144/164] sz.002916 深南电路 冠军=llt_trend_a10 超额=+239.2% (642s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[145/164] sh.600183 生益科技 冠军=ma55_rev 超额=+69.6% (649s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[146/164] sz.000938 紫光股份 冠军=vol_break_60 超额=+144.4% (657s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[147/164] sh.603019 中科曙光 冠军=rsi_rev_14 超额=+191.3% (664s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[148/164] sh.600570 恒生电子 冠军=bs_gate 超额=+154.9% (672s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[149/164] sz.300033 同花顺 冠军=rsi_rev_14 超额=-35.9% (680s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[150/164] sh.601869 长飞光纤 冠军=llt_trend_a10 超额=+992.6% (687s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[151/164] sh.601919 中远海控 冠军=redlow_30_120 超额=-82.1% (695s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[152/164] sh.600026 中远海能 冠军=llt_trend_a10 超额=+7.2% (703s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[153/164] sh.601872 招商轮船 冠军=turtle_55_20 超额=-55.3% (710s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[154/164] sh.601816 京沪高铁 冠军=rsi_rev_14 超额=+50.7% (718s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[155/164] sh.600018 上港集团 冠军=pv_macd 超额=+22.8% (726s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[156/164] sh.600233 圆通速递 冠军=rsi_rev_14 超额=+11.4% (733s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[157/164] sz.002179 中航光电 冠军=dip_trail_3_4 超额=+89.4% (741s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[158/164] sh.601965 中国汽研 冠军=rsi_rev_14 超额=+87.6% (748s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[159/164] sz.000066 中国长城 冠军=vol_break_60 超额=+265.9% (755s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[160/164] sh.601012 隆基绿能 冠军=ma_wide_40_120 超额=+272.3% (762s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[161/164] sh.600438 通威股份 冠军=llt_trend_a10 超额=+130.8% (770s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[162/164] sz.002129 TCL中环 冠军=ma55_rev_wide 超额=+93.2% (777s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[163/164] sh.600031 三一重工 冠军=squeeze_20_60 超额=-5.0% (784s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[164/164] sz.002460 赣锋锂业 冠军=ma_wide_40_120 超额=+446.4% (791s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[1/164] sh.513650 标普500ETF南方 🔴 3级 支撑=1.845 考验=1 (0s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[2/164] sz.159941 纳指ETF广发 🔴 3级 支撑=1.525 考验=2 (0s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[3/164] sh.513290 纳指生物ETF汇添富 🟡 1级 支撑=1.699 考验=1 (0s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[4/164] sz.159792 港股通互联网富国 🔴 3级 支撑=0.45 考验=2 (0s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[5/164] sh.513120 港股创新药广发 🔴 3级 支撑=1.083 考验=2 (0s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[6/164] sh.513050 中概互联网易方达 🔴 3级 支撑=0.854 考验=2 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[7/164] sh.513310 中韩半导体华泰柏瑞 🟡 1级 支撑=3.365 考验=1 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[8/164] sh.513090 香港证券ETF易方达 🔴 3级 支撑=1.484 考验=5 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[9/164] sh.513530 港股通红利ETF华泰柏瑞 🟠 2级 支撑=1.474 考验=6 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[10/164] sh.513350 标普油气ETF富国 🔴 3级 支撑=1.203 考验=1 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[11/164] sh.513750 港股通非银ETF广发 🟠 2级 支撑=1.312 考验=6 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[12/164] sz.159570 港股通创新药汇添富 🟡 1级 支撑=1.189 考验=2 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[13/164] sh.513010 恒生科技ETF易方达 🔴 3级 支撑=0.451 考验=8 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[14/164] sh.512480 半导体ETF国联安 🟡 1级 支撑=0.694 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[15/164] sh.512760 芯片ETF国泰 🟡 1级 支撑=0.747 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[16/164] sz.159995 芯片ETF华夏 🟡 1级 支撑=0.749 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[17/164] sh.588170 科创半导体华夏 🟡 1级 支撑=0.571 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[18/164] sh.588200 科创芯片ETF嘉实 🟡 1级 支撑=0.742 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[19/164] sz.159558 半导体设备易方达 🟡 1级 支撑=0.678 考验=0 (1s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[20/164] sh.515980 人工智能ETF华富 🟠 2级 支撑=0.7 考验=3 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[21/164] sh.588760 科创AI广发 🟠 2级 支撑=0.566 考验=5 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[22/164] sz.159852 软件ETF嘉实 🟠 2级 支撑=0.566 考验=6 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[23/164] sz.159732 消费电子ETF华夏 🟡 1级 支撑=0.907 考验=1 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[24/164] sh.562950 消费电子ETF易方达 🟡 1级 支撑=1.074 考验=1 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[25/164] sh.515880 通信ETF国泰 🟡 1级 支撑=0.362 考验=0 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[26/164] sh.515400 大数据ETF富国 🟠 2级 支撑=0.661 考验=9 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[27/164] sz.159851 金融科技ETF华宝 🟠 2级 支撑=0.505 考验=7 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[28/164] sh.516510 云计算ETF易方达 🟠 2级 支撑=1.245 考验=9 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[29/164] sz.159530 机器人ETF易方达 🟡 1级 支撑=1.097 考验=0 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[30/164] sz.159869 游戏ETF华夏 🔴 3级 支撑=0.871 考验=8 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[31/164] sh.512980 传媒ETF广发 🔴 3级 支撑=0.705 考验=5 (2s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[32/164] sz.159865 养殖ETF国泰 🟡 1级 支撑=0.503 考验=2 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[33/164] sh.517520 黄金股ETF永赢 🔴 3级 支撑=1.41 考验=2 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[34/164] sz.159934 黄金ETF易方达 🔴 3级 支撑=7.502 考验=3 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[35/164] sh.512660 军工ETF国泰 🔴 3级 支撑=0.894 考验=4 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[36/164] sh.512710 军工龙头ETF富国 🔴 3级 支撑=0.527 考验=8 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[37/164] sz.159766 旅游ETF富国 🟠 2级 支撑=0.503 考验=8 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[38/164] sz.159928 消费ETF汇添富 🟢 0级 支撑=0.642 考验=6 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[39/164] sh.515170 食品饮料ETF华夏 🟢 0级 支撑=0.448 考验=7 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[40/164] sz.159227 航空航天ETF华夏 🔴 3级 支撑=0.79 考验=5 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[41/164] sz.159755 电池ETF广发 🔴 3级 支撑=0.69 考验=5 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[42/164] sh.516160 新能源ETF南方 🔴 3级 支撑=1.818 考验=5 (3s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[43/164] sh.516120 化工ETF富国 🔴 3级 支撑=0.688 考验=5 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[44/164] sz.159326 电网设备ETF华夏 🟠 2级 支撑=1.293 考验=2 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[45/164] sh.510950 上证50ETF广发 🟡 1级 支撑=0.919 考验=9 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[46/164] sh.588000 科创50ETF华夏 🟡 1级 支撑=1.197 考验=0 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[47/164] sh.588080 科创50ETF易方达 🟡 1级 支撑=1.161 考验=0 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[48/164] sh.588220 科创100ETF鹏华 🟠 2级 支撑=1.159 考验=2 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[49/164] sz.159952 创业板ETF广发 🟠 2级 支撑=1.352 考验=3 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[50/164] sz.159915 创业板ETF易方达 🟠 2级 支撑=2.23 考验=3 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[51/164] sz.159681 创业板50鹏华 🟠 2级 支撑=0.977 考验=4 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[52/164] sz.159845 中证1000ETF华夏 🔴 3级 支撑=2.35 考验=2 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[53/164] sh.512890 红利低波华泰柏瑞 🟢 0级 支撑=1.175 考验=5 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[54/164] sh.515450 红利低波50南方 🟢 0级 支撑=1.3587 考验=5 (4s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[55/164] sh.515180 红利ETF易方达 🟠 2级 支撑=1.319 考验=7 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[56/164] sh.515220 煤炭ETF国泰 🟡 1级 支撑=1.15 考验=2 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[57/164] sz.159611 电力ETF广发 🟠 2级 支撑=1.011 考验=3 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[58/164] sh.512800 银行ETF华宝 🟢 0级 支撑=0.827 考验=5 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[59/164] sh.512400 有色金属南方 🔴 3级 支撑=1.223 考验=1 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[60/164] sh.516650 有色金属华夏 🔴 3级 支撑=1.256 考验=1 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[61/164] sh.512170 医疗ETF华宝 🟡 1级 支撑=0.317 考验=4 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[62/164] sh.512690 酒ETF鹏华 🟢 0级 支撑=0.403 考验=7 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[63/164] sh.511380 可转债ETF博时 🔴 3级 支撑=11.521 考验=13 (5s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[64/164] sh.601398 工商银行 🟢 0级 支撑=7.7128 考验=0 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[65/164] sh.600036 招商银行 🟢 0级 支撑=40.22 考验=0 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[66/164] sh.601318 中国平安 🟢 0级 支撑=50.11 考验=1 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[67/164] sh.601628 中国人寿 🟡 1级 支撑=33.15 考验=2 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[68/164] sh.601601 中国太保 🟢 0级 支撑=27.7465 考验=0 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[69/164] sh.600030 中信证券 🟡 1级 支撑=24.01 考验=1 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[70/164] sh.601066 中信建投 🟠 2级 支撑=21.51 考验=2 (6s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[71/164] sz.300059 东方财富 🟢 0级 支撑=17.18 考验=3 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[72/164] sh.601857 中国石油 🟠 2级 支撑=10.42 考验=0 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[73/164] sh.600938 中国海油 🔴 3级 支撑=29.5 考验=1 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[74/164] sh.601088 中国神华 🟢 0级 支撑=44.3372 考验=0 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[75/164] sh.601225 陕西煤业 🟢 0级 支撑=24.856 考验=0 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[76/164] sh.601898 中煤能源 🟠 2级 支撑=12.65 考验=2 (7s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[77/164] sh.601899 紫金矿业 🔴 3级 支撑=22.56 考验=2 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[78/164] sh.603993 洛阳钼业 🔴 3级 支撑=11.26 考验=1 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[79/164] sh.600362 江西铜业 🔴 3级 支撑=27.96 考验=1 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[80/164] sh.601600 中国铝业 🔴 3级 支撑=7.54 考验=2 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[81/164] sz.000807 云铝股份 🔴 3级 支撑=20.74 考验=2 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[82/164] sz.000792 盐湖股份 🟠 2级 支撑=20.84 考验=2 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[83/164] sz.000408 藏格矿业 🔴 3级 支撑=60.18 考验=1 (8s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[84/164] sh.603799 华友钴业 🟠 2级 支撑=28.28 考验=3 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[85/164] sh.600900 长江电力 🟢 0级 支撑=27.63 考验=7 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[86/164] sz.003816 中国广核 🟢 0级 支撑=4.16 考验=0 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[87/164] sh.600941 中国移动 🟢 0级 支撑=93.223 考验=7 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[88/164] sh.601728 中国电信 🟢 0级 支撑=6.05 考验=0 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[89/164] sz.300750 宁德时代 🔴 3级 支撑=216.51 考验=1 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[90/164] sz.300014 亿纬锂能 🟠 2级 支撑=41.21 考验=2 (9s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[91/164] sz.300274 阳光电源 🟡 1级 支撑=62.0 考验=0 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[92/164] sh.605117 德业股份 🟢 0级 支撑=65.82 考验=0 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[93/164] sz.300124 汇川技术 🟠 2级 支撑=48.5 考验=3 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[94/164] sh.600089 特变电工 🟠 2级 支撑=16.78 考验=2 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[95/164] sz.002028 思源电气 🟠 2级 支撑=100.28 考验=3 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[96/164] sh.600309 万华化学 🟠 2级 支撑=64.2 考验=5 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[97/164] sz.002648 卫星化学 🔴 3级 支撑=22.81 考验=1 (10s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[98/164] sh.600346 恒力石化 🔴 3级 支撑=15.0 考验=2 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[99/164] sh.600989 宝丰能源 🔴 3级 支撑=19.91 考验=2 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[100/164] sz.002001 新和成 🟠 2级 支撑=24.4614 考验=5 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[101/164] sh.600176 中国巨石 🟡 1级 支撑=25.32 考验=0 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[102/164] sz.000708 中信特钢 🟠 2级 支撑=11.5 考验=2 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[103/164] sh.600519 贵州茅台 🟡 1级 支撑=1228.1 考验=0 (11s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[104/164] sz.000858 五粮液 🟠 2级 支撑=68.68 考验=9 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[105/164] sh.603369 今世缘 🟢 0级 支撑=26.48 考验=0 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[106/164] sh.600887 伊利股份 🟡 1级 支撑=25.86 考验=0 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[107/164] sz.000729 燕京啤酒 🟢 0级 支撑=10.05 考验=2 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[108/164] sh.603605 珀莱雅 🔴 3级 支撑=46.83 考验=4 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[109/164] sz.002032 苏泊尔 🟡 1级 支撑=38.03 考验=0 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[110/164] sh.600398 海澜之家 🟡 1级 支撑=5.3561 考验=0 (12s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[111/164] sz.002867 周大生 🟠 2级 支撑=9.8528 考验=0 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[112/164] sz.300972 万辰集团 🟡 1级 支撑=127.2415 考验=1 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[113/164] sh.603444 吉比特 🟠 2级 支撑=294.8131 考验=1 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[114/164] sh.600276 恒瑞医药 🟢 0级 支撑=41.89 考验=0 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[115/164] sz.300760 迈瑞医疗 🟡 1级 支撑=152.6349 考验=0 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[116/164] sh.603259 药明康德 🟠 2级 支撑=131.9 考验=1 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[117/164] sz.300573 兴齐眼药 🔴 3级 支撑=32.7 考验=2 (13s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[118/164] sh.688578 艾力斯 🟠 2级 支撑=75.55 考验=2 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[119/164] sh.688278 特宝生物 🔴 3级 支撑=40.94 考验=2 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[120/164] sz.000513 丽珠集团 🟢 0级 支撑=24.1509 考验=0 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[121/164] sh.688336 三生国健 🟡 1级 支撑=26.5 考验=0 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[122/164] sh.600299 安迪苏 🟠 2级 支撑=7.22 考验=3 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[123/164] sz.002594 比亚迪 🔴 3级 支撑=78.09 考验=2 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[124/164] sh.600066 宇通客车 🟢 0级 支撑=24.66 考验=0 (14s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[125/164] sh.600741 华域汽车 🟢 0级 支撑=14.61 考验=7 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[126/164] sh.603129 春风动力 🟢 0级 支撑=264.0 考验=0 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[127/164] sz.002472 双环传动 🟠 2级 支撑=32.31 考验=0 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[128/164] sh.600150 中国船舶 🟠 2级 支撑=33.13 考验=1 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[129/164] sh.603699 纽威股份 🟡 1级 支撑=32.01 考验=0 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[130/164] sz.002690 美亚光电 🟢 0级 支撑=14.45 考验=0 (15s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[131/164] sz.000333 美的集团 🟡 1级 支撑=77.8958 考验=0 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[132/164] sz.000651 格力电器 🟡 1级 支撑=36.01 考验=5 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[133/164] sz.002415 海康威视 🟢 0级 支撑=31.85 考验=2 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[134/164] sz.002475 立讯精密 🟠 2级 支撑=43.4604 考验=7 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[135/164] sh.601138 工业富联 🟡 1级 支撑=35.01 考验=0 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[136/164] sz.300308 中际旭创 🟡 1级 支撑=377.96 考验=0 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[137/164] sz.300502 新易盛 🟡 1级 支撑=152.0 考验=0 (16s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[138/164] sh.688825 长鑫科技 跳过（日线不足）
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[139/164] sh.688981 中芯国际 🟢 0级 支撑=94.8 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[140/164] sz.002371 北方华创 🟡 1级 支撑=468.34 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[141/164] sh.688012 中微公司 🟡 1级 支撑=200.33 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[142/164] sh.603893 瑞芯微 🟠 2级 支撑=159.34 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[143/164] sh.688019 安集科技 🟢 0级 支撑=158.0 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[144/164] sz.002916 深南电路 🟡 1级 支撑=179.9 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[145/164] sh.600183 生益科技 🟡 1级 支撑=57.3 考验=0 (17s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[146/164] sz.000938 紫光股份 🟠 2级 支撑=21.9 考验=2 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[147/164] sh.603019 中科曙光 🟡 1级 支撑=66.11 考验=0 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[148/164] sh.600570 恒生电子 🟡 1级 支撑=18.5638 考验=7 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[149/164] sz.300033 同花顺 🟠 2级 支撑=185.01 考验=3 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[150/164] sh.601869 长飞光纤 🟡 1级 支撑=203.9 考验=0 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[151/164] sh.601919 中远海控 🟡 1级 支撑=15.4598 考验=0 (18s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[152/164] sh.600026 中远海能 🔴 3级 支撑=16.01 考验=2 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[153/164] sh.601872 招商轮船 🔴 3级 支撑=14.79 考验=3 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[154/164] sh.601816 京沪高铁 🟢 0级 支撑=4.6189 考验=3 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[155/164] sh.600018 上港集团 🟡 1级 支撑=5.2827 考验=0 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[156/164] sh.600233 圆通速递 🟡 1级 支撑=16.37 考验=1 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[157/164] sz.002179 中航光电 🟢 0级 支撑=30.97 考验=3 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[158/164] sh.601965 中国汽研 🟢 0级 支撑=12.77 考验=0 (19s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[159/164] sz.000066 中国长城 🟡 1级 支撑=10.75 考验=0 (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[160/164] sh.601012 隆基绿能 🟠 2级 支撑=10.53 考验=7 (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[161/164] sh.600438 通威股份 🟠 2级 支撑=10.57 考验=2 (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[162/164] sz.002129 TCL中环 🔴 3级 支撑=7.67 考验=4 (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[163/164] sh.600031 三一重工 🟠 2级 支撑=16.82 考验=1 (20s)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+[164/164] sz.002460 赣锋锂业 🔴 3级 支撑=32.89 考验=2 (20s)
+
+完成：163/164 标的注入风险+机会块，用时 20s
+  当前风险分布：{0: 32, 1: 47, 2: 43, 3: 41}（0安全/1警戒/2危险/3重大风险）
+  当前机会分布：{0: 55, 1: 19, 2: 36, 3: 53}（0无/1观察/2阶段底/3大底）
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/quickyang/Documents/workspace/develop/mycode/quant/etf-quant/etfquant/db.py:59: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+读取 market_valuation …
+读取 index_quote …
+导出 /Users/quickyang/Documents/workspace/develop/mycode/quant/etfquant-web/data/valuation.json: 245 指标, 245 序列, 16 指数行情, ERP 5/国债 6/北向 2/资金流 14/打分 3, 3.69MB
+
+完成：164 标的导出，用时 791s
+  symbols.json（164 条） strategies.json（19 策略）
+  补注入 risk/bottom 块（export_risk.py）…
+  导出估值模块（export_valuation.py）…

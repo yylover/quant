@@ -1,0 +1,72 @@
+{
+ "updated": "2026-12-06",
+ "bar_time": "2026-12-04 15:00:00",
+ "rows": [
+  {
+   "code": "sh.512760",
+   "name": "芯片ETF国泰",
+   "champ": "jq_mom",
+   "eff": 1.0,
+   "prev": 1.0,
+   "close": 0.882,
+   "action": "持有",
+   "reason": "",
+   "bar_time": "2026-12-04 15:00:00"
+  },
+  {
+   "code": "sh.513050",
+   "name": "中概互联网易方达",
+   "champ": "bs_gate",
+   "eff": 0.0,
+   "prev": 0.0,
+   "close": 0.842,
+   "action": "空仓",
+   "reason": "",
+   "bar_time": "2026-12-04 15:00:00"
+  },
+  {
+   "code": "sh.588000",
+   "name": "科创50ETF华夏",
+   "champ": "jq_mom",
+   "eff": 1.0,
+   "prev": 1.0,
+   "close": 1.442,
+   "action": "持有",
+   "reason": "",
+   "bar_time": "2026-12-04 15:00:00"
+  },
+  {
+   "code": "sh.588170",
+   "name": "科创半导体华夏",
+   "champ": "jq_mom",
+   "eff": 1.0,
+   "prev": 1.0,
+   "close": 0.792,
+   "action": "持有",
+   "reason": "动量入场：score=+1.20>0 且 收盘0.792≥MA4=0.780",
+   "bar_time": "2026-12-04 15:00:00"
+  },
+  {
+   "code": "sz.159558",
+   "name": "半导体设备易方达",
+   "champ": "jq_mom",
+   "eff": 1.0,
+   "prev": 1.0,
+   "close": 0.901,
+   "action": "持有",
+   "reason": "",
+   "bar_time": "2026-12-04 15:00:00"
+  },
+  {
+   "code": "sz.159952",
+   "name": "创业板ETF广发",
+   "champ": "squeeze_20_60",
+   "eff": 0.0,
+   "prev": 0.0,
+   "close": 1.44,
+   "action": "空仓",
+   "reason": "",
+   "bar_time": "2026-12-04 15:00:00"
+  }
+ ]
+}

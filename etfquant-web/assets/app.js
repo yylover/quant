@@ -19,7 +19,8 @@ function initNav(page) {
 }
 
 async function getJSON(url) {
-  const r = await fetch(url);
+  const bust = (url.includes("?") ? "&" : "?") + "_t=" + Date.now();  // 穿透浏览器缓存
+  const r = await fetch(url + bust, { cache: "no-cache" });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
 }
@@ -42,6 +43,8 @@ const FAMILY_COLORS = {
   bs_gate: "#dc2626", jq_mom: "#2563eb", redlow: "#16a34a",
   ma_wide: "#7c3aed", dip_trail: "#d97706",
   rsi_rev: "#4d7c0f", squeeze: "#be185d", turtle: "#0891b2", vol_break: "#ea580c",
+  llt_trend: "#0e7490", pv_macd: "#a16207", ma55_rev: "#9333ea",
+  kell_wedge: "#c2410c", holy_grail: "#1d4ed8", vcp_break: "#065f46", willr_rev: "#4c1d95",
 };
 function famBadge(family) {
   const c = FAMILY_COLORS[family] || "#6b7280";
@@ -70,6 +73,11 @@ const FAMILY_OF = {
   dip_trail_2_3: "dip_trail", dip_trail_3_4: "dip_trail",
   rsi_rev_14: "rsi_rev", squeeze_20_60: "squeeze",
   turtle_55_20: "turtle", vol_break_60: "vol_break",
+  llt_trend_a20: "llt_trend", llt_trend_a10: "llt_trend",
+  pv_macd: "pv_macd",
+  ma55_rev: "ma55_rev", ma55_rev_wide: "ma55_rev",
+  kell_wedge: "kell_wedge", holy_grail: "holy_grail",
+  vcp_break: "vcp_break", willr_rev: "willr_rev",
 };
 
 /* ===== risk_gate 风险状态机公共工具 ===== */

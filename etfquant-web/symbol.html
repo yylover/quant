@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>标的详情 - ETFOuant</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <div id="header"></div>
+  <div class="grid kpi6" id="kpis"></div>
+
+  <div class="card" id="riskCard">
+    <h2 style="margin-top:0">🛡️ 风险状态机（risk_gate）＋ 🎣 底部机会博弈（bottom_hunter）· 日线</h2>
+    <div id="riskStatus" class="toolbar"></div>
+    <div id="riskReason" class="sub" style="margin:6px 0 10px"></div>
+    <div id="riskChart" class="chart"></div>
+    <h3 style="margin:14px 0 6px">⏱️ 最近风险等级变化</h3>
+    <table id="riskEvtTable"><thead><tr>
+      <th>日期</th><th>变化</th><th class="l">理由</th>
+    </tr></thead><tbody></tbody></table>
+    <h3 style="margin:14px 0 6px">🎣 最近底部机会信号变化</h3>
+    <table id="bottomEvtTable"><thead><tr>
+      <th>日期</th><th>变化</th><th class="l">理由</th>
+    </tr></thead><tbody></tbody></table>
+    <div class="note">底色区：<span style="background:#fbbf2455;padding:0 6px">警戒(≥1)</span>
+      <span style="background:#f9731655;padding:0 6px">危险(≥2)</span>
+      <span style="background:#dc262655;padding:0 6px">重大风险(=3)</span>
+      <span style="background:#16a34a44;padding:0 6px">重大行情(B2)</span>
+      <span style="background:#22c55e66;padding:0 6px">底部信号(L2)</span>
+      <span style="background:#15803d66;padding:0 6px">大级别底(L3)</span>
+      ；支撑位为 60 日最低价（不含最近10日），跌破即清仓参考线。≥2 级禁止新建仓，3 级清仓纪律。
+      底部信号是<b>机会博弈</b>（低胜率高赔率）：L2 试探仓、L3 重仓博弈窗口，收盘跌破信号窗低点即止损；L1 底部观察只在状态条提示、不画底色，牛市结构（close>MA120 且上行）下不发 L1。</div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <b>策略叠加：</b>
+      <select id="stratSel"></select>
+      <label style="font-size:13px"><input type="checkbox" id="showMA" checked> MA20/MA60</label>
+      <label style="font-size:13px"><input type="checkbox" id="showOverlay" checked> 策略自带线（均线/止损）</label>
+      <span class="sub" id="stratDesc"></span>
+    </div>
+    <div id="priceChart" class="chart"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">📉 买入持有 vs 冠军策略（资金曲线，10万本金）</h2>
+    <div id="eqChart" class="chart-sm"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">📊 本标的 × 全部候选策略战绩（点击行切换上图叠加）</h2>
+    <table id="stratTable"><thead><tr>
+      <th class="l">策略</th><th>收益</th><th>超额</th><th>回撤</th><th>收益/回撤</th><th>成交</th><th>胜率</th><th>夏普</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">🖊️ 买卖点明细（当前选中策略）</h2>
+    <table id="tradeTable"><thead><tr>
+      <th>时间（决策bar收盘）</th><th>方向</th><th>成交价</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="note">⚠️ 信号在决策 bar 收盘产生、下一根 bar 开盘成交（图中标记画在决策 bar 上）；含手续费与 T+1。仅供研究学习，不构成投资建议。</div>
+</div>
+<script src="assets/app.js?v=20261207b"></script>
+<script>
+initNav("symbols.html");
+
+const code = new URLSearchParams(location.search).get("code") || "sh.515450";
+let D = null, chart = null, selected = null;
+
+function renderHeader() {
+  const w = D.strategies[D.winner];
+  const rbad = D.risk ? ` ｜ 风险：${riskBadge(D.risk.cur.level)} ${bullBadge(D.risk.cur.bull)} ｜ 机会：${bottomBadge(D.risk.bottom ? D.risk.bottom.cur.level : 0)}` : "";
+  document.getElementById("header").innerHTML = `
+    <h1>${esc(D.name)} <small style="color:#6b7280;font-size:15px">${D.code} · ${D.kind}</small></h1>
+    <div class="sub">${D.first} ~ ${D.last}（${D.bars} 根 60min bar）｜ 冠军策略：${famBadge(FAMILY_OF[D.winner] || "")} ${D.winner}${rbad}</div>`;
+  document.getElementById("kpis").innerHTML = [
+    ["买入持有", pct(D.bh)],
+    ["冠军收益", pct(w.ret)],
+    ["冠军超额", pct(w.excess)],
+    ["冠军回撤", pct(w.dd)],
+    ["收益/回撤", num(w.rdd)],
+    ["冠军成交", `${w.trades_n} 笔`],
+  ].map(([l, v]) => `<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join("");
+}
+
+/* ===== 风险状态机板块 ===== */
+let riskChart = null;
+function renderRisk() {
+  if (!D.risk) {
+    document.getElementById("riskStatus").innerHTML =
+      `<span class="sub">该标的无风险数据（日线不足）</span>`;
+    document.getElementById("riskChart").style.display = "none";
+    return;
+  }
+  const c = D.risk.cur;
+  const days = Math.max(0, Math.round((new Date(c.date) - new Date(c.since)) / 864e5));
+  document.getElementById("riskStatus").innerHTML = [
+    `<b>风险：</b>${riskBadge(c.level)} ${bullBadge(c.bull)}`,
+    `<b>机会：</b>${bottomBadge(D.risk.bottom && D.risk.bottom.cur.level)}`,
+    `自 <b>${c.since}</b> 已持续 <b>${days}</b> 天`,
+    `关键支撑：<b>${num(c.support)}</b>`,
+    `支撑考验：<b>${c.tests} 次</b>`,
+    `距高点回撤：<b>${pct(c.drawdown)}</b>`,
+    `数据截至：${c.date}`,
+  ].map(v => `<span style="margin-right:14px">${v}</span>`).join("");
+  let reasonHtml = `<b>风险理由：</b>${esc(c.reason)}`;
+  if (D.risk.bottom) {
+    const b = D.risk.bottom.cur;
+    reasonHtml += `<br><b>机会理由：</b>${esc(b.reason)}`
+      + (b.sig_low ? `（信号窗低点/止损位 <b>${num(b.sig_low)}</b>）` : "");
+  }
+  document.getElementById("riskReason").innerHTML = reasonHtml;
+  document.querySelector("#riskEvtTable tbody").innerHTML = D.risk.events.map(e => {
+    const cls = e.to > e.from ? "neg" : "pos";
+    const arrow = e.to > e.from ? "▲ 升级" : "▼ 降级";
+    return `<tr><td>${e.date}</td>
+      <td><span class="${cls}">${RISK_NAMES[e.from]}${lvN(e.from)} → ${RISK_NAMES[e.to]}${lvN(e.to)} ${arrow}</span></td>
+      <td class="l">${esc(e.reason)}</td></tr>`;
+  }).join("") || `<tr><td colspan="3" style="color:#6b7280">区间内无等级变化</td></tr>`;
+  document.querySelector("#bottomEvtTable tbody").innerHTML =
+    (D.risk.bottom ? D.risk.bottom.events : []).map(e => {
+      const cls = e.to > e.from ? "pos" : "neg";
+      const arrow = e.to > e.from ? "▲ 信号增强" : "▼ 信号结束/止损";
+      return `<tr><td>${e.date}</td>
+        <td><span class="${cls}">${BOTTOM_NAMES[e.from] || "无"}${blN(e.from)} → ${BOTTOM_NAMES[e.to] || "无"}${blN(e.to)} ${arrow}</span></td>
+        <td class="l">${esc(e.reason)}</td></tr>`;
+    }).join("") || `<tr><td colspan="3" style="color:#6b7280">区间内无机会信号变化</td></tr>`;
+}
+function lvN(lv) { return `（${lv}级）`; }
+function blN(lv) { return lv >= 1 ? `（L${lv}）` : ""; }
+
+function drawRisk() {
+  if (!D.risk) return;
+  const r = D.risk;
+  const series = [
+    { name: "收盘价（日线）", type: "line", data: r.close, symbol: "none",
+      lineStyle: { width: 1.3, color: "#1f2937" }, z: 5 },
+    { name: "支撑位", type: "line", data: r.support, symbol: "none",
+      lineStyle: { width: 1, type: "dashed", color: "#0ea5e9" }, z: 4 },
+  ];
+  const markAreas = [
+    { threshold: 1, color: "rgba(251,191,36,0.16)" },
+    { threshold: 2, color: "rgba(249,115,22,0.18)" },
+    { threshold: 3, color: "rgba(220,38,38,0.22)" },
+  ];
+  const bottomAreas = [
+    { threshold: 2, color: "rgba(34,197,94,0.28)" },
+    { threshold: 3, color: "rgba(21,128,61,0.34)" },
+  ];
+  const bLevels = D.risk.bottom_level;
+  const main = series[0];
+  main.markArea = {
+    silent: true,
+    data: [
+      ...levelSegments(r.bull, r.ts, 2).map(([a, b]) =>
+        [{ xAxis: a.xAxis, itemStyle: { color: "rgba(22,163,74,0.12)" } }, b]),
+      ...markAreas.flatMap(m => levelSegments(r.risk, r.ts, m.threshold)
+        .map(([a, b]) => [{ xAxis: a.xAxis, itemStyle: { color: m.color } }, b])),
+      ...(bLevels ? bottomAreas.flatMap(m => levelSegments(bLevels, r.ts, m.threshold)
+        .map(([a, b]) => [{ xAxis: a.xAxis, itemStyle: { color: m.color } }, b])) : []),
+    ],
+  };
+  if (!riskChart) riskChart = echarts.init(document.getElementById("riskChart"));
+  riskChart.setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "cross" } },
+    legend: { top: 0, type: "scroll" },
+    dataZoom: [{ type: "inside" }, { type: "slider", height: 18, bottom: 6 }],
+    grid: { left: 55, right: 45, top: 30, bottom: 56 },
+    xAxis: { type: "category", data: r.ts, axisLabel: { formatter: v => v.slice(0, 7) } },
+    yAxis: { type: "value", scale: true, axisLabel: { formatter: v => v.toFixed(2) } },
+    series,
+  }, true);
+}
+
+function renderStratTable() {
+  const keys = Object.keys(D.strategies).sort((a, b) => (D.strategies[b].rdd ?? -9) - (D.strategies[a].rdd ?? -9));
+  selected = selected && D.strategies[selected] ? selected : keys[0];
+  document.querySelector("#stratTable tbody").innerHTML = keys.map(k => {
+    const s = D.strategies[k];
+    const hl = k === selected ? "background:#eef2ff" : "";
+    return `<tr style="cursor:pointer;${hl}" onclick="selectStrat('${k}')">
+      <td class="l">${famBadge(FAMILY_OF[k] || "")} ${k}</td>
+      <td>${pct(s.ret)}</td><td>${pct(s.excess)}</td><td>${pct(s.dd)}</td>
+      <td>${num(s.rdd)}</td><td>${s.trades_n}</td><td>${pct(s.win, 0)}</td><td>${num(s.sharpe)}</td></tr>`;
+  }).join("");
+  document.getElementById("stratSel").innerHTML = keys.map(k =>
+    `<option value="${k}" ${k === selected ? "selected" : ""}>${k}${k === D.winner ? "（冠军）" : ""}</option>`).join("");
+  const s = D.strategies[selected];
+  const buyN = s.buy_sell.filter(t => t[1] === "buy").length;
+  document.getElementById("stratDesc").textContent =
+    `共 ${s.trades_n} 笔成交（买 ${buyN} / 卖 ${s.trades_n - buyN}），收益 ${fmtPct(s.ret)}，超额 ${fmtPct(s.excess)}`;
+}
+
+function fmtPct(x) { return (x * 100).toFixed(1) + "%"; }
+
+function renderTrades() {
+  const s = D.strategies[selected];
+  document.querySelector("#tradeTable tbody").innerHTML = s.buy_sell.map(([t, side, p]) => `
+    <tr><td>${t}</td><td>${side === "buy" ? '<span class="pos">买入 ▲</span>' : '<span class="neg">卖出 ▼</span>'}</td><td>${p}</td></tr>`).join("")
+    || `<tr><td colspan="3" style="color:#6b7280">该策略在本标的无成交</td></tr>`;
+}
+
+function drawPrice() {
+  const s = D.strategies[selected];
+  const showMA = document.getElementById("showMA").checked;
+  const showOv = document.getElementById("showOverlay").checked;
+  const series = [
+    { name: "收盘价", type: "line", data: D.close, symbol: "none", lineStyle: { width: 1.4, color: "#1f2937" }, z: 5 },
+  ];
+  if (showMA) {
+    series.push({ name: "MA20", type: "line", data: sma(D.close, 20), symbol: "none", lineStyle: { width: 1, color: "#2563eb" } });
+    series.push({ name: "MA60", type: "line", data: sma(D.close, 60), symbol: "none", lineStyle: { width: 1, color: "#d97706" } });
+  }
+  if (showOv && s.overlay) {
+    const ovColors = { ma_f: "#7c3aed", ma_s: "#a78bfa", stop: "#ef4444" };
+    const ovNames = { ma_f: "策略快线", ma_s: "策略慢线", stop: "移动止损" };
+    for (const [k, arr] of Object.entries(s.overlay)) {
+      series.push({ name: ovNames[k] || k, type: "line", data: arr, symbol: "none",
+        lineStyle: { width: 1, type: k === "stop" ? "dashed" : "solid", color: ovColors[k] || "#999" } });
+    }
+  }
+  const buys = s.buy_sell.filter(t => t[1] === "buy").map(t => [t[0], t[2]]);
+  const sells = s.buy_sell.filter(t => t[1] === "sell").map(t => [t[0], t[2]]);
+  series.push({ name: "买入", type: "scatter", data: buys, symbolSize: 11, symbol: "triangle",
+    itemStyle: { color: "#16a34a" }, label: { show: false }, z: 10 });
+  series.push({ name: "卖出", type: "scatter", data: sells, symbolSize: 11, symbol: "path://M0,0 L10,0 L5,10 Z",
+    itemStyle: { color: "#dc2626" }, z: 10 });
+
+  if (!chart) chart = echarts.init(document.getElementById("priceChart"));
+  chart.setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "cross" } },
+    legend: { top: 0, type: "scroll" },
+    dataZoom: [{ type: "inside" }, { type: "slider", height: 18, bottom: 6 }],
+    grid: { left: 50, right: 50, top: 30, bottom: 56 },
+    xAxis: { type: "category", data: D.ts, axisLabel: { formatter: v => v.slice(5, 10) } },
+    yAxis: { type: "value", scale: true, axisLabel: { formatter: v => v.toFixed(2) } },
+    series,
+  }, true);
+}
+
+function drawEq() {
+  const eq = D.bh_eq.map(v => +(v / 1e4).toFixed(2)); // bh_eq 以 100 万本金计 → 万元
+  echarts.init(document.getElementById("eqChart")).setOption({
+    tooltip: { trigger: "axis" },
+    grid: { left: 60, right: 50, top: 20, bottom: 40 },
+    xAxis: { type: "category", data: D.ts, axisLabel: { formatter: v => v.slice(5, 10) } },
+    yAxis: { type: "value", scale: true, name: "万元（100万本金）" },
+    series: [{ name: "买入持有权益", type: "line", data: eq, symbol: "none",
+      lineStyle: { width: 1.2, color: "#6b7280" },
+      areaStyle: { opacity: 0.08 } }],
+  });
+}
+
+window.selectStrat = function (k) {
+  selected = k;
+  document.getElementById("stratSel").value = k;
+  renderStratTable(); renderTrades(); drawPrice();
+};
+
+async function main() {
+  D = await getJSON(`data/symbols/${code}.json`);
+  renderHeader(); renderRisk(); drawRisk(); renderStratTable(); renderTrades(); drawPrice(); drawEq();
+  document.getElementById("stratSel").addEventListener("change", e => selectStrat(e.target.value));
+  document.getElementById("showMA").addEventListener("change", drawPrice);
+  document.getElementById("showOverlay").addEventListener("change", drawPrice);
+  window.addEventListener("resize", () => {
+    chart && chart.resize();
+    riskChart && riskChart.resize();
+  });
+}
+main().catch(e => {
+  document.getElementById("header").innerHTML =
+    `<div class="warn">加载失败：${e.message}（检查 code 参数 ${esc(code)} 是否存在于 data/symbols/）</div>`;
+});
+</script>
+</body>
+</html>

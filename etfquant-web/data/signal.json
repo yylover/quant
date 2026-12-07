@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-06",
+  "rows": [
+    {
+      "code": "sz.159558",
+      "name": "半导体设备易方达",
+      "champ": "ma_wide_60_120",
+      "eff": 1.0,
+      "prev": 1.0,
+      "close": 0.901,
+      "action": "持有不动",
+      "reason": "",
+      "date": "2026-12-04"
+    },
+    {
+      "code": "sz.159952",
+      "name": "创业板ETF广发",
+      "champ": "squeeze_20_60",
+      "eff": 0.0,
+      "prev": 0.0,
+      "close": 1.44,
+      "action": "空仓观望",
+      "reason": "",
+      "date": "2026-12-04"
+    },
+    {
+      "code": "sh.512760",
+      "name": "芯片ETF国泰",
+      "champ": "redlow_60_150",
+      "eff": 0.0,
+      "prev": 0.0,
+      "close": 0.882,
+      "action": "空仓观望",
+      "reason": "",
+      "date": "2026-12-04"
+    },
+    {
+      "code": "sh.513050",
+      "name": "中概互联网易方达",
+      "champ": "bs_gate",
+      "eff": 0.0,
+      "prev": 0.0,
+      "close": 0.842,
+      "action": "空仓观望",
+      "reason": "",
+      "date": "2026-12-04"
+    },
+    {
+      "code": "sh.588000",
+      "name": "科创50ETF华夏",
+      "champ": "vol_break_60",
+      "eff": 0.0,
+      "prev": 0.0,
+      "close": 1.442,
+      "action": "空仓观望",
+      "reason": "",
+      "date": "2026-12-04"
+    },
+    {
+      "code": "sh.588170",
+      "name": "科创半导体华夏",
+      "champ": "bs_gate",
+      "eff": 0.0,
+      "prev": 0.0,
+      "close": 0.792,
+      "action": "空仓观望",
+      "reason": "",
+      "date": "2026-12-04"
+    }
+  ],
+  "changed": []
+}

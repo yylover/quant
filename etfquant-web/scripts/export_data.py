@@ -96,6 +96,55 @@ STRATEGY_META = {
         "params": {"突破窗口": 60, "放量倍数": 1.5, "止损": "ATR14×3.0"},
         "profile": "题材驱动放量品种；缩量阴跌/慢牛不给信号",
     },
+    "llt_trend": {
+        "family": "llt_trend", "name": "llt_trend（LLT低延迟趋势线）",
+        "desc": "聚宽2022精选移植：二阶 IIR 低通滤波构造 LLT 低延迟趋势线，比均线拐点更早、比MA更平滑。以 LLT 斜率方向为趋势开关：斜率上行持仓、下行离场、中间维持原状态。全池横评综合第2、收益均值最高（+118.6%）。",
+        "rules": ["LLT[i] = 二阶IIR滤波(收盘价, α)", "LLT斜率 > +th → 入场/持仓", "LLT斜率 < -th → 离场", "斜率介于±th → 维持原状态"],
+        "params": {"平滑系数α": "0.2 / 0.1", "斜率阈值": "±0.15%/±0.10% 每bar"},
+        "profile": "趋势流畅、噪音中等的品种（宽基/行业ETF、强趋势个股）；横盘市反复开关磨损",
+    },
+    "pv_macd": {
+        "family": "pv_macd", "name": "pv_macd（量价MACD三态）",
+        "desc": "聚宽2022精选移植：价 MACD 与量 MACD 双确认三态仓位——价柱正且量柱正满仓、价柱正但量柱负降半仓、价柱负空仓，连续映射无未来函数。注意：信号频繁换手高（全池中位1348次），实盘需配低费率通道。",
+        "rules": ["价MACD柱>0 且 量MACD柱>0 → 满仓", "价MACD柱>0 但 量MACD柱<0 → 半仓", "价MACD柱<0 → 空仓"],
+        "params": {"MACD参数": "12/26/9（价与量各一组）", "仓位三态": "1.0 / 0.5 / 0"},
+        "profile": "量价配合的波段品种；高换手依赖低费率，慢牛/低波品种不适用",
+    },
+    "ma55_rev": {
+        "family": "ma55_rev", "name": "ma55_rev（MA55贴地反转）",
+        "desc": "聚宽2023精选移植（buy_point_filter 单标的化）：长期贴地（近40bar站上MA55不足5bar）且近3bar刚重新站上 → 超跌反转入场，跌破MA55离场。ETF超额第1（+17.0%）；宽版(MA80)回撤全场最浅（-24.4%）。",
+        "rules": ["近40bar站上MA55的天数 < 5（长期贴地/阴跌后）", "近3bar内重新站上MA55 → 入场", "收盘跌破MA55 → 离场", "宽版：MA80，窗口放宽"],
+        "params": {"MA周期": "55（宽版80）", "贴地窗口": "40bar内<5bar", "反转确认": "近3bar站上"},
+        "profile": "深跌后企稳反转的品种（超跌ETF、周期股）；单边阴跌中会反复接刀",
+    },
+    "kell_wedge": {
+        "family": "kell_wedge", "name": "kell_wedge（Kell 楔形循环）",
+        "desc": "Oliver Kell 价格行为循环（2020 全美投资冠军 +941%）60min 适配：股价整体处于 EMA10/EMA20 下方后，首次收盘收复双均线（Wedge Pop）入场；收盘跌破 EMA20（Wedge Drop）离场。2026 共同窗口全场第1：超额中位 +14.4%、跑赢率 70%、回撤最浅。",
+        "rules": ["近5bar整体处于EMA10与EMA20下方（压缩/超跌）", "首次收盘站上双均线 → 入场", "收盘跌破EMA20 → 离场"],
+        "params": {"均线": "EMA10/EMA20", "入场": "Wedge Pop", "离场": "Wedge Drop"},
+        "profile": "深跌后启动反转的品种；单边下跌/横盘磨损",
+    },
+    "holy_grail": {
+        "family": "holy_grail", "name": "holy_grail（Raschke 圣杯）",
+        "desc": "Linda Raschke（Street Smarts 1995）圣杯形态 60min 适配：ADX(14) 近10bar曾>30 的强趋势中，首次回踩 EMA20 且收盘突破前 bar 高点 → 入场；收盘跌破 EMA20 或 ADX<25 离场。2026 共同窗口超额中位 +11.0%。",
+        "rules": ["ADX(14) 近10bar内 > 30（强趋势）", "价格回踩触及 EMA20", "收盘突破前一根bar最高价 → 入场", "收盘<EMA20 或 ADX<25 → 离场"],
+        "params": {"ADX": "14, >30", "回踩均线": "EMA20", "确认": "突破前bar高点"},
+        "profile": "强趋势品种的首次回调；震荡市 ADX 不达标不给信号",
+    },
+    "vcp_break": {
+        "family": "vcp_break", "name": "vcp_break（Minervini VCP枢轴）",
+        "desc": "Mark Minervini（全美投资冠军）SEPA 技术面 60min 适配：趋势在 EMA60 上方 + 波动收缩（近10bar振幅<60bar均值×0.75）+ 突破前缩量 + 收盘创 20bar 新高（枢轴）→ 入场；跌破 EMA60 离场。信号极稀（全池中位仅 8 笔），仅供参考。",
+        "rules": ["收盘 > EMA60（趋势过滤）", "近10bar振幅 < 60bar均值×0.75（收缩）", "突破前5bar均量 < 前20bar均量×0.8（缩量）", "收盘创20bar新高 → 入场", "收盘<EMA60 → 离场"],
+        "params": {"趋势均线": 60, "收缩窗口": "10/60bar×0.75", "枢轴": "20bar新高"},
+        "profile": "长期横盘缩量后突破的品种；信号稀少是主要短板",
+    },
+    "willr_rev": {
+        "family": "willr_rev", "name": "willr_rev（Williams %R超卖回归）",
+        "desc": "Larry Williams（1987 世界交易冠军 +11376%，%R 原作者）策略 60min 适配：%R(14) < -90 极端超卖入场，> -30 回归离场。SPY 日频公开回测利润因子 2.2，但 A股60min 全池测试垫底（跑赢率仅 30%），已验证水土不服。",
+        "rules": ["%R(14) < -90 → 入场", "%R(14) > -30 → 离场"],
+        "params": {"%R周期": 14, "入场": "<-90", "离场": ">-30"},
+        "profile": "经测试在A股60min无效，保留仅作对照",
+    },
 }
 
 FAMILY_OF = {
@@ -105,6 +154,11 @@ FAMILY_OF = {
     "dip_trail_2_3": "dip_trail", "dip_trail_3_4": "dip_trail",
     "rsi_rev_14": "rsi_rev", "squeeze_20_60": "squeeze",
     "turtle_55_20": "turtle", "vol_break_60": "vol_break",
+    "llt_trend_a20": "llt_trend", "llt_trend_a10": "llt_trend",
+    "pv_macd": "pv_macd",
+    "ma55_rev": "ma55_rev", "ma55_rev_wide": "ma55_rev",
+    "kell_wedge": "kell_wedge", "holy_grail": "holy_grail",
+    "vcp_break": "vcp_break", "willr_rev": "willr_rev",
 }
 
 

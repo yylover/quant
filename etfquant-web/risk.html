@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>风险监测 - ETFOuant</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <h1>🛡️ 风险监测 ＋ 🎣 底部机会（risk_gate / bottom_hunter）</h1>
+  <div class="sub">风险状态机管"什么时候不能碰"，底部机会博弈管"什么时候跌够了"；点击名称进详情页看长历史底色图与变化明细</div>
+
+  <div class="grid kpi6" id="levelStats"></div>
+  <div class="grid kpi6" id="bottomStats"></div>
+
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="搜索代码 / 名称…">
+    <select id="kind"><option value="">全部类型</option><option>ETF</option><option>个股</option></select>
+    <select id="lv">
+      <option value="">全部风险等级</option><option value="3">🔴 3级 重大风险</option>
+      <option value="2">🟠 2级 危险</option><option value="1">🟡 1级 警戒</option>
+      <option value="0">🟢 0级 安全</option>
+    </select>
+    <select id="bl">
+      <option value="">全部机会等级</option><option value="2">🟢 ≥L2 底部信号</option>
+      <option value="1">🔵 ≥L1 底部观察</option>
+    </select>
+    <select id="sort">
+      <option value="risk">按风险等级 ↓</option>
+      <option value="bottom">按机会等级 ↓</option>
+      <option value="dd">按距高点回撤 ↓</option>
+      <option value="excess">按冠军超额 ↓</option>
+      <option value="code">按代码</option>
+    </select>
+    <span id="count" class="sub"></span>
+  </div>
+
+  <div class="card">
+    <table id="tbl"><thead><tr>
+      <th>类</th><th>代码</th><th class="l">名称</th><th>风险</th><th>行情</th><th>机会</th>
+      <th>距高点</th><th>支撑位</th><th>考验</th><th>机会自</th><th class="l">最新理由</th><th>详情</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">📖 等级含义（risk_gate 状态机）</h3>
+    <table><thead><tr><th>等级</th><th>含义</th><th class="l">触发规则（摘要）</th><th class="l">操作含义</th></tr></thead>
+    <tbody>
+      <tr><td>🟢 0 安全</td><td>无风险信号</td><td class="l">未触发以下任何规则</td><td class="l">可按策略正常操作</td></tr>
+      <tr><td>🟡 1 警戒</td><td>趋势偏弱/涨多回调</td><td class="l">空头排列且MA60下行；高位破MA20；第2次考验支撑且趋势向下</td><td class="l">谨慎加仓，关注支撑</td></tr>
+      <tr><td>🟠 2 危险</td><td>下跌中继概率大</td><td class="l">无量阴跌；深跌20日无反弹；高位放量大阴线；第3次考验支撑；熊市中第2次考验支撑</td><td class="l"><b>禁止新建仓</b>，持仓收紧止损</td></tr>
+      <tr><td>🔴 3 重大风险</td><td>关键支撑破位</td><td class="l">收盘跌破 60 日支撑 ×0.97 且趋势向下</td><td class="l"><b>清仓纪律</b>，勿接刀</td></tr>
+      <tr><td>📈 B1/B2 行情</td><td>走强 / 重大行情</td><td class="l">多头排列+MA60上行；多头排列+创新高附近+量能放大</td><td class="l">行情确认，可提升风险容忍度</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:0">🎣 底部机会等级含义（bottom_hunter 状态机 · risk_gate 的镜像）</h3>
+    <table><thead><tr><th>等级</th><th>含义</th><th class="l">触发条件（摘要）</th><th class="l">操作含义</th></tr></thead>
+    <tbody>
+      <tr><td>⚪ 0 无信号</td><td>无机会证据</td><td class="l">下跌空间/时间/波动率/量能任一维度不满足</td><td class="l">按风险状态机纪律执行</td></tr>
+      <tr><td>🔵 L1 底部观察</td><td>跌得够深 + 恐慌/枯竭</td><td class="l">距250日高点回撤达标，恐慌急跌或阴跌枯竭中，等反转确认</td><td class="l">准备预案，不抢跑</td></tr>
+      <tr><td>🟩 L2 阶段底信号</td><td>急跌后放量反转确认</td><td class="l">反转幅度≥60日中位ATR缩放门槛 + 收复前3日高点/昨高</td><td class="l"><b>试探仓</b>，止损=信号窗低点，跌破即止损</td></tr>
+      <tr><td>🟢 L3 大级别底信号</td><td>数月阴跌/恐慌衰竭后反转</td><td class="l">距高点≥120日且深跌，或枯竭型+MA120下行</td><td class="l"><b>重仓博弈窗口</b>，同样带信号窗止损</td></tr>
+    </tbody></table>
+    <div class="note">⚠️ 底部信号是<b>机会博弈策略</b>：历史胜率仅 ~12%，但止损中位仅 -1.1%、命中的大底区间 +20%~+44%——低胜率高赔率，必须小仓试错、严格止损，不能当趋势信号用。顶部大涨过的标的 risk_gate 会挂更久的危险牌（≥2级历史占比为设计行为）。数据截至 <span id="asOf"></span>。仅供研究学习，不构成投资建议。</div>
+  </div>
+</div>
+<script src="assets/app.js?v=20261207b"></script>
+<script>
+initNav("risk.html");
+
+let ROWS = [];
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const kind = document.getElementById("kind").value;
+  const lv = document.getElementById("lv").value;
+  const bl = document.getElementById("bl").value;
+  const sort = document.getElementById("sort").value;
+  let rows = ROWS.filter(r =>
+    (r.risk_level !== undefined) &&
+    (!kind || r.kind === kind) &&
+    (lv === "" || String(r.risk_level) === lv) &&
+    (bl === "" || (r.bottom_level ?? 0) >= Number(bl)) &&
+    (!q || r.code.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    if (sort === "code") return a.code.localeCompare(b.code);
+    if (sort === "risk") return (b.risk_level - a.risk_level) || ((b.risk_drawdown ?? 0) - (a.risk_drawdown ?? 0));
+    if (sort === "bottom") return ((b.bottom_level ?? 0) - (a.bottom_level ?? 0)) || ((a.risk_drawdown ?? 0) - (b.risk_drawdown ?? 0));
+    if (sort === "dd") return (a.risk_drawdown ?? 0) - (b.risk_drawdown ?? 0);
+    return (b.excess ?? -9) - (a.excess ?? -9);
+  });
+  document.getElementById("count").textContent = `${rows.length} 个标的`;
+  document.querySelector("#tbl tbody").innerHTML = rows.map(r => {
+    const bl_ = r.bottom_level ?? 0;
+    return `<tr><td>${r.kind}</td><td>${r.code}</td>
+      <td class="l"><a href="symbol.html?code=${r.code}">${esc(r.name)}</a></td>
+      <td>${riskBadge(r.risk_level)}</td>
+      <td>${bullBadge(r.bull_level)}</td>
+      <td>${bl_ >= 1 ? bottomBadge(bl_) : `<span class="sub" style="font-size:12px">—</span>`}</td>
+      <td>${pct(r.risk_drawdown)}</td>
+      <td>${num(r.risk_support)}</td>
+      <td>${r.risk_tests}</td>
+      <td>${bl_ >= 1 ? (r.bottom_since || "—") : "—"}</td>
+      <td class="l"><small>${esc((bl_ >= 1 ? r.bottom_reason || r.risk_reason || "—" : r.risk_reason || "—").slice(0, 42))}${((bl_ >= 1 ? r.bottom_reason || r.risk_reason : r.risk_reason) || "").length > 42 ? "…" : ""}</small></td>
+      <td><a href="symbol.html?code=${r.code}">详情</a></td></tr>`;
+  }).join("");
+}
+function renderStats() {
+  const cnt = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  const bcnt = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  let dates = [];
+  ROWS.forEach(r => {
+    if (r.risk_level !== undefined) { cnt[r.risk_level]++; if (r.risk_date) dates.push(r.risk_date); }
+    if (r.bottom_level !== undefined) bcnt[r.bottom_level]++;
+  });
+  dates.sort();
+  document.getElementById("asOf").textContent = dates[dates.length - 1] || "—";
+  const items = [0, 1, 2, 3].map(lv =>
+    [`${RISK_EMOJI[lv]} 风险 ${RISK_NAMES[lv]}`, `${cnt[lv]} 个`, RISK_COLORS[lv]]);
+  document.getElementById("levelStats").innerHTML = items.map(([l, v, c]) =>
+    `<div class="kpi" style="border-top:3px solid ${c}"><span>${l}</span><b>${v}</b></div>`).join("");
+  const bitems = [0, 1, 2, 3].map(lv =>
+    [`${BOTTOM_EMOJI[lv]} 机会 ${BOTTOM_NAMES[lv]}`, `${bcnt[lv]} 个`, BOTTOM_COLORS[lv] || "#e5e7eb"]);
+  document.getElementById("bottomStats").innerHTML = bitems.map(([l, v, c]) =>
+    `<div class="kpi" style="border-top:3px solid ${c}"><span>${l}</span><b>${v}</b></div>`).join("");
+}
+async function main() {
+  ROWS = await getJSON("data/tournament_summary.json");
+  renderStats();
+  ["q", "kind", "lv", "bl", "sort"].forEach(id => {
+    document.getElementById(id).addEventListener(id === "q" ? "input" : "change", render);
+  });
+  render();
+}
+main().catch(e => alert("加载失败：" + e.message));
+</script>
+</body>
+</html>

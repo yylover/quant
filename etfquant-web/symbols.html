@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>标的池 - ETFOuant</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <h1>📋 标的池</h1>
+  <div class="sub">全部关注标的与锦标赛冠军表现；点击名称查看详情走势与买卖点</div>
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="搜索代码 / 名称…">
+    <select id="kind"><option value="">全部类型</option><option>ETF</option><option>个股</option></select>
+    <select id="sort">
+      <option value="excess">按超额收益 ↓</option>
+      <option value="rdd">按收益/回撤 ↓</option>
+      <option value="code">按代码</option>
+    </select>
+    <span id="count" class="sub"></span>
+  </div>
+  <div class="card">
+    <table id="tbl"><thead><tr>
+      <th>类</th><th>代码</th><th class="l">名称</th><th>风险</th><th>冠军策略</th><th>收益</th><th>B&H</th><th>超额</th><th>回撤</th><th>收益/回撤</th><th>成交</th><th>详情</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+  <div class="note">⚠️ 仅供研究学习，不构成投资建议。</div>
+</div>
+<script src="assets/app.js?v=20261207b"></script>
+<script>
+initNav("symbols.html");
+
+let ROWS = [];
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const kind = document.getElementById("kind").value;
+  const sort = document.getElementById("sort").value;
+  let rows = ROWS.filter(r =>
+    (!kind || r.kind === kind) &&
+    (!q || r.code.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    if (sort === "code") return a.code.localeCompare(b.code);
+    const av = a[sort] ?? -9, bv = b[sort] ?? -9;
+    return bv - av;
+  });
+  document.getElementById("count").textContent = `${rows.length} 个标的`;
+  document.querySelector("#tbl tbody").innerHTML = rows.map(r => {
+    if (!r.winner) return `<tr><td>${r.kind}</td><td>${r.code}</td><td class="l">${esc(r.name)}</td><td>${riskBadge(r.risk_level)}</td><td colspan="7" style="color:#6b7280">${esc(r.note || "")}</td><td>—</td></tr>`;
+    return `<tr><td>${r.kind}</td><td>${r.code}</td><td class="l"><a href="symbol.html?code=${r.code}">${esc(r.name)}</a></td>
+      <td>${riskBadge(r.risk_level)}</td>
+      <td>${famBadge(FAMILY_OF[r.winner] || "")} <small>${r.winner}</small></td>
+      <td>${pct(r.ret)}</td><td>${pct(r.bh)}</td><td><b>${pct(r.excess)}</b></td>
+      <td>${pct(r.dd)}</td><td>${num(r.rdd)}</td><td>${r.trades ?? ""}</td>
+      <td><a href="symbol.html?code=${r.code}">详情</a></td></tr>`;
+  }).join("");
+}
+async function main() {
+  ROWS = await getJSON("data/tournament_summary.json");
+  ["q", "kind", "sort"].forEach(id => {
+    document.getElementById(id).addEventListener(id === "q" ? "input" : "change", render);
+  });
+  render();
+}
+main().catch(e => alert("加载失败：" + e.message));
+</script>
+</body>
+</html>
