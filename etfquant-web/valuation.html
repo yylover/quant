@@ -75,6 +75,22 @@
   </div>
 
   <div class="card">
+    <h2 style="margin-top:0">💰 大盘资金流 <span class="muted-small">主力 = 超大单+大单；净额单位亿元；流入=红 / 流出=绿（东财口径，近半年）</span></h2>
+    <div class="grid-v" id="ffCards"></div>
+    <div class="toolbar" style="margin-top:12px">
+      <select id="ffSel">
+        <option value="FF_主力净流入_净额">主力净流入·净额</option>
+        <option value="FF_超大单净流入_净额">超大单·净额</option>
+        <option value="FF_大单净流入_净额">大单·净额</option>
+        <option value="FF_中单净流入_净额">中单·净额</option>
+        <option value="FF_小单净流入_净额">小单·净额</option>
+      </select>
+      <span class="muted-small" id="ffDesc"></span>
+    </div>
+    <div id="ffChart" class="chart"></div>
+  </div>
+
+  <div class="card">
     <h2 style="margin-top:0">🎯 市场情绪快照</h2>
     <div id="activity"></div>
   </div>
@@ -183,6 +199,49 @@ function renderQuote() {
 }
 
 let erpChart = null;
+let ffChart = null;
+
+function renderFlow() {
+  const ff = (D.flow || {}).ff || {};
+  const cards = [
+    ['FF_主力净流入_净额', '主力净流入', 'FF_主力净流入_净占比'],
+    ['FF_超大单净流入_净额', '超大单', 'FF_超大单净流入_净占比'],
+    ['FF_大单净流入_净额', '大单', 'FF_大单净流入_净占比'],
+    ['FF_中单净流入_净额', '中单', 'FF_中单净流入_净占比'],
+    ['FF_小单净流入_净额', '小单', 'FF_小单净流入_净占比'],
+  ];
+  if (!ff['FF_主力净流入_净额']) {
+    document.getElementById('ffCards').innerHTML = '<div class="muted-small">暂无资金流数据（跑 scripts/fetch_fund_flow.py）</div>';
+    return;
+  }
+  document.getElementById('ffCards').innerHTML = cards.map(([k, nm, kp]) => {
+    const s = ff[k], sp = ff[kp];
+    if (!s) return '';
+    const cur = (s.values.filter(v => v != null).slice(-1)[0] || 0) / 1e8;  // 亿元
+    const pct = sp ? (sp.values.filter(v => v != null).slice(-1)[0] || 0) : null;
+    const cls = cur >= 0 ? 'up' : 'dn';
+    return `<div class="vcard"><div class="nm">${nm}</div><div class="vl ${cls}">${num(cur,1)}<span class="u"> 亿</span></div><div class="ft"><span class="${cls}">${cur>=0?'净流入':'净流出'}</span><span>${pct!=null?('占比 '+num(pct,2)+'%'):''}</span></div><div class="muted-small" style="margin-top:3px">${esc(s.dates[s.dates.length-1])}</div></div>`;
+  }).join('');
+  renderFlowChart();
+}
+function renderFlowChart() {
+  const ff = (D.flow || {}).ff || {};
+  const k = document.getElementById('ffSel').value;
+  const s = ff[k]; if (!s) return;
+  if (!ffChart) ffChart = echarts.init(document.getElementById('ffChart'));
+  const data = s.values.map(v => v == null ? null : +(v / 1e8).toFixed(2));
+  ffChart.setOption({
+    tooltip:{trigger:'axis', valueFormatter: v => v==null?'-':v+' 亿'},
+    grid:{left:60,right:30,top:20,bottom:60},
+    dataZoom:[{type:'inside'},{type:'slider',height:16,bottom:8}],
+    xAxis:{type:'category',data:s.dates},
+    yAxis:{type:'value',name:'亿元',scale:true},
+    series:[{name:'净流入',type:'bar',data,
+      itemStyle:{color:p => p.value >= 0 ? '#dc2626' : '#16a34a'},
+      markLine:{silent:true,symbol:'none',data:[{yAxis:0,lineStyle:{color:'#999',type:'dashed'}}]}}]
+  }, true);
+  document.getElementById('ffDesc').textContent = '红=净流入 绿=净流出｜当日主力大幅流出后常见惯性下跌，仅作情绪参考';
+}
 function renderErp() {
   const flow = D.flow || {};
   const erp = flow.erp || {};
@@ -247,8 +306,9 @@ async function main() {
     relMode='scatter'; document.getElementById('btnScatter').classList.add('on'); document.getElementById('btnLine').classList.remove('on');
     document.getElementById('relChart').style.display='none'; document.getElementById('scatterChart').style.display='block'; scatterChart && scatterChart.resize();
   };
-  renderRel(); renderQuote(); renderErp(); renderActivity();
-  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); erpChart&&erpChart.resize(); });
+  renderRel(); renderQuote(); renderErp(); renderFlow(); renderActivity();
+  document.getElementById('ffSel').onchange = renderFlowChart;
+  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); erpChart&&erpChart.resize(); ffChart&&ffChart.resize(); });
 }
 main().catch(e => document.body.insertAdjacentHTML('beforeend', `<div class="wrap"><div class="warn">加载失败：${e.message}（请通过本地 HTTP 服务访问）</div></div>`));
 initNav('valuation.html');
