@@ -172,12 +172,42 @@ def main():
     except Exception:
         pass
 
+    # ---- 流动性/资金流/ERP（market_flow）----
+    flow = dict(erp={}, bond={}, north={}, ff={})
+    try:
+        mf = query_df("SELECT * FROM market_flow")
+        if not mf.empty:
+            mf["date"] = pd.to_datetime(mf["date"]).dt.strftime("%Y-%m-%d")
+            for grp, g in mf.groupby("grp"):
+                for ind, ig in g.groupby("indicator"):
+                    ig = ig.sort_values("date")
+                    step = max(1, len(ig) // 500)
+                    gs = ig.iloc[::step]
+                    item = dict(name=ig["name"].iloc[-1],
+                                dates=gs["date"].tolist(),
+                                values=[None if pd.isna(x) else round(float(x), 4) for x in gs["v1"]])
+                    v2 = gs["v2"].dropna()
+                    if not v2.empty:
+                        item["v2"] = [None if pd.isna(x) else round(float(x), 4) for x in gs["v2"]]
+                    if grp == "erp":
+                        flow["erp"][ind] = item
+                    elif grp in ("bond", "中期利率", "长期利率", "长端利率", "超长利率", "短期利率", "期限结构", "美债"):
+                        flow["bond"][ind] = item
+                    elif grp == "north":
+                        flow["north"][ind] = item
+                    elif grp == "flow":
+                        flow["ff"][ind] = item
+    except Exception as e:
+        print(f"WARN: market_flow 导出失败: {e}")
+
     from datetime import datetime
     out = dict(updated=datetime.now().strftime("%Y-%m-%d %H:%M"),
-               snapshot=snapshot, series=series, quotes=quotes, activity=act)
+               snapshot=snapshot, series=series, quotes=quotes, activity=act, flow=flow)
     p = DATA / "valuation.json"
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"导出 {p}: {len(snapshot)} 指标, {len(series)} 序列, {len(quotes)} 指数行情, {round(p.stat().st_size/1e6,2)}MB")
+    print(f"导出 {p}: {len(snapshot)} 指标, {len(series)} 序列, {len(quotes)} 指数行情, "
+          f"ERP {len(flow['erp'])}/国债 {len(flow['bond'])}/北向 {len(flow['north'])}/资金流 {len(flow['ff'])}, "
+          f"{round(p.stat().st_size/1e6,2)}MB")
 
 
 if __name__ == "__main__":

@@ -65,6 +65,16 @@
   </div>
 
   <div class="card">
+    <h2 style="margin-top:0">⚖️ ERP 股债性价比 <span class="muted-small">ERP = 1/PE − 10Y国债收益率，越高越便宜（偏底部）；越低越贵（偏顶部）</span></h2>
+    <div class="grid-v" id="erpCards"></div>
+    <div class="toolbar" style="margin-top:12px">
+      <select id="erpSel"></select>
+      <span class="muted-small" id="erpDesc"></span>
+    </div>
+    <div id="erpChart" class="chart"></div>
+  </div>
+
+  <div class="card">
     <h2 style="margin-top:0">🎯 市场情绪快照</h2>
     <div id="activity"></div>
   </div>
@@ -172,6 +182,48 @@ function renderQuote() {
   }, true);
 }
 
+let erpChart = null;
+function renderErp() {
+  const flow = D.flow || {};
+  const erp = flow.erp || {};
+  const inds = Object.keys(erp);
+  if (!inds.length) { document.getElementById('erpCards').innerHTML='<div class="muted-small">暂无 ERP 数据（需先跑 scripts/download_flow.py erp）</div>'; return; }
+  // 卡片：当前 ERP + 分位（ERP 越高越便宜）
+  document.getElementById('erpCards').innerHTML = inds.map(k => {
+    const s = erp[k];
+    const vals = s.values.filter(v => v != null);
+    const cur = vals[vals.length-1];
+    const sorted = [...vals].sort((a,b)=>a-b);
+    const pct = Math.round(sorted.filter(v => v <= cur).length / sorted.length * 100);
+    const pos = pct >= 70 ? ['低估/底部区','low'] : pct <= 30 ? ['高估/顶部区','high'] : ['中性','mid'];
+    return `<div class="vcard"><div class="nm">${esc(s.name)}</div><div class="vl">${num(cur*100,2)}<span class="u"> %</span></div><div class="bar"><i class="${pos[1]}" style="width:${pct}%"></i></div><div class="ft"><span class="pos-${pos[1]}">${pos[0]}</span><span>${pct}% 分位</span></div><div class="muted-small" style="margin-top:3px">区间 ${num(Math.min(...vals)*100,1)}~${num(Math.max(...vals)*100,1)}%</div></div>`;
+  }).join('');
+  const sel = document.getElementById('erpSel');
+  sel.innerHTML = inds.map(k=>`<option value="${k}">${esc(erp[k].name)}</option>`).join('');
+  sel.onchange = renderErpChart;
+  renderErpChart();
+}
+function renderErpChart() {
+  const flow = D.flow || {};
+  const k = document.getElementById('erpSel').value;
+  const s = (flow.erp||{})[k]; if (!s) return;
+  if (!erpChart) erpChart = echarts.init(document.getElementById('erpChart'));
+  // ERP 越高越便宜：绿色高值区(底)，红色低值区(顶)
+  erpChart.setOption({
+    tooltip:{trigger:'axis'},
+    grid:{left:60,right:30,top:20,bottom:60},
+    dataZoom:[{type:'inside'},{type:'slider',height:16,bottom:8}],
+    xAxis:{type:'category',data:s.dates},
+    yAxis:{type:'value',name:'ERP %',scale:true},
+    visualMap:{show:false,pieces:[{gte:0.05,color:'#16a34a'},{lt:0.03,color:'#dc2626'},{gte:0.03,lt:0.05,color:'#f59e0b'}]},
+    series:[{name:'ERP',type:'line',data:s.values.map(v=>v==null?null:+(v*100).toFixed(2)),showSymbol:false,lineStyle:{width:1.6},areaStyle:{opacity:.06},markLine:{silent:true,symbol:'none',data:[{yAxis:0,lineStyle:{color:'#999',type:'dashed'}}]}}]
+  }, true);
+  const bond = (flow.bond||{})['CN_10Y'];
+  document.getElementById('erpDesc').textContent = bond
+    ? `当前10Y国债 ${num(bond.values[bond.values.length-1],2)}%｜ERP 高=股相对债便宜`
+    : 'ERP 高=股相对债便宜';
+}
+
 function renderActivity() {
   const a = D.activity;
   if (!a || !a.items.length) { document.getElementById('activity').innerHTML='<div class="muted-small">暂无情绪数据</div>'; return; }
@@ -195,8 +247,8 @@ async function main() {
     relMode='scatter'; document.getElementById('btnScatter').classList.add('on'); document.getElementById('btnLine').classList.remove('on');
     document.getElementById('relChart').style.display='none'; document.getElementById('scatterChart').style.display='block'; scatterChart && scatterChart.resize();
   };
-  renderRel(); renderQuote(); renderActivity();
-  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); });
+  renderRel(); renderQuote(); renderErp(); renderActivity();
+  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); erpChart&&erpChart.resize(); });
 }
 main().catch(e => document.body.insertAdjacentHTML('beforeend', `<div class="wrap"><div class="warn">加载失败：${e.message}（请通过本地 HTTP 服务访问）</div></div>`));
 initNav('valuation.html');
