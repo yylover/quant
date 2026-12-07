@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>估值与顶底位置 · ETFOuant</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  .vcard { background:var(--card); border-radius:10px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.06); position:relative; overflow:hidden; }
+  .vcard .nm { font-size:12px; color:var(--muted); }
+  .vcard .vl { font-size:22px; font-weight:700; margin:4px 0 2px; }
+  .vcard .vl .u { font-size:11px; color:var(--muted); font-weight:400; }
+  .bar { height:6px; border-radius:4px; background:#eef1f5; margin-top:6px; position:relative; }
+  .bar i { display:block; height:100%; border-radius:4px; }
+  .bar i.low { background:var(--green); } .bar i.mid { background:var(--amber); } .bar i.high { background:var(--red); }
+  .vcard .ft { font-size:11px; color:var(--muted); margin-top:5px; display:flex; justify-content:space-between; }
+  .pos-low { color:var(--green); } .pos-mid { color:var(--amber); } .pos-high { color:var(--red); }
+  .grid-v { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+  .seg { display:flex; gap:4px; }
+  .seg button { padding:5px 12px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font-size:12px; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .gauge-wrap { display:flex; align-items:center; gap:14px; margin:8px 0; }
+  .gauge-track { flex:1; height:14px; border-radius:8px; background:linear-gradient(90deg,#16a34a,#eab308,#dc2626); position:relative; }
+  .gauge-track .pin { position:absolute; top:-4px; width:3px; height:22px; background:#0f172a; border-radius:2px; }
+  .muted-small { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <h1>📐 估值与顶底位置</h1>
+  <div class="sub" id="meta">数据源：akshare / 乐咕乐股 + 新浪指数日线 → 本地 MySQL → 静态导出｜估值看"历史分位"，点位与估值叠加看背离</div>
+
+  <div class="warn">📌 <b>口径说明：</b>ETF 自身无 PE/PB，需看其跟踪指数；"平均PE"为成分股加权/等权口径，判断位置一律用<b>同一口径的历史分位</b>（≤30% 低估、30–70% 中性、≥70% 高估）。破净率/股息率是"越高越便宜"，方向相反。估值只能定位置，不能单独定时点，需结合趋势与情绪。</div>
+
+  <div class="card">
+    <h2 style="margin-top:0">🌡️ 当前读数快照 <span class="muted-small" id="snapCount"></span></h2>
+    <div class="toolbar">
+      <div class="seg" id="grpSeg"></div>
+      <input type="text" id="filter" placeholder="筛选名称，如 沪深300 / 创业板 / 破净" style="min-width:220px">
+      <label class="muted-small"><input type="checkbox" id="onlyExtreme"> 只看低估/高估</label>
+    </div>
+    <div class="grid-v" id="snapshots"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">📊 指数点位 × 估值关系图</h2>
+    <div class="toolbar">
+      <select id="indSel"></select>
+      <span class="muted-small" id="relDesc"></span>
+    </div>
+    <div id="relChart" class="chart"></div>
+    <div class="muted-small">上图：指数点位（红）与其估值（蓝，左轴 PE/PB）叠加；下方可切换散点看"估值—点位"关系。点位与估值背离（价创新高、估值分位低）往往意味着盈利驱动而非情绪泡沫。</div>
+    <div class="seg" style="margin-top:10px">
+      <button id="btnLine" class="on">走势叠加</button>
+      <button id="btnScatter">估值—点位散点</button>
+    </div>
+    <div id="scatterChart" class="chart-sm" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">📈 指数点位与成交量</h2>
+    <div class="toolbar"><select id="quoteSel"></select></div>
+    <div id="quoteChart" class="chart"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">🎯 市场情绪快照</h2>
+    <div id="activity"></div>
+  </div>
+
+  <div class="note">⚠️ 仅供研究学习，不构成投资建议。历史分位不代表未来，估值可长期偏离；判断顶底需结合盈利趋势、流动性与政策。数据由 scripts/export_valuation.py 从 MySQL 导出。</div>
+</div>
+<div class="footer">ETFOuant Web · 估值模块 · 数据由 etfquant 项目导出</div>
+<script src="assets/app.js"></script>
+<script>
+let D = null, curGrp = 'all', relMode = 'line';
+let relChart = null, scatterChart = null, quoteChart = null;
+
+const GRP_LABEL = { all:'全部', board:'板块', index:'宽基指数', yield:'股息率', breadth:'破净率', all_: '全A', emotion:'情绪' };
+
+function gauge(pct, color) {
+  return `<div class="gauge-wrap"><span class="muted-small">低</span><div class="gauge-track"><div class="pin" style="left:${Math.min(99,Math.max(0,pct))}%"></div></div><span class="muted-small">高</span><span class="pos-${color}">${pct}%</span></div>`;
+}
+
+function renderSeg() {
+  const grps = [...new Set(D.snapshot.map(s => s.grp))];
+  document.getElementById('grpSeg').innerHTML = [['all','全部'], ...grps.map(g => [g, GRP_LABEL[g]||g])]
+    .map(([g,l]) => `<button data-g="${g}" class="${g===curGrp?'on':''}">${l}</button>`).join('');
+  document.querySelectorAll('#grpSeg button').forEach(b => b.onclick = () => {
+    curGrp = b.dataset.g; renderSeg(); renderSnapshots();
+  });
+}
+
+function renderSnapshots() {
+  const kw = (document.getElementById('filter').value||'').trim().toLowerCase();
+  const ext = document.getElementById('onlyExtreme').checked;
+  const rows = D.snapshot.filter(s =>
+    (curGrp==='all' || s.grp===curGrp) &&
+    (!kw || s.name.toLowerCase().includes(kw) || s.indicator.toLowerCase().includes(kw)) &&
+    (!ext || s.color!=='mid')
+  );
+  document.getElementById('snapCount').textContent = `共 ${rows.length} 项`;
+  document.getElementById('snapshots').innerHTML = rows.map(s => `
+    <div class="vcard">
+      <div class="nm">${esc(s.name)}</div>
+      <div class="vl">${num(s.value, s.unit==='倍'?2:2)}<span class="u"> ${s.unit}</span></div>
+      <div class="bar"><i class="${s.color}" style="width:${s.pct}%"></i></div>
+      <div class="ft"><span class="pos-${s.color}">${s.pos}</span><span>${s.pct}% · ${s.date}</span></div>
+      <div class="muted-small" style="margin-top:3px">区间 ${s.min}~${s.max}｜中位 ${s.median}</div>
+    </div>`).join('') || '<div class="muted-small">无匹配指标</div>';
+}
+
+function fillIndSel() {
+  const inds = Object.keys(D.series).filter(k => D.series[k].quote);
+  document.getElementById('indSel').innerHTML = inds.map(k => {
+    const s = D.snapshot.find(x => x.indicator===k);
+    return `<option value="${k}">${s ? s.name : k}（${k}）</option>`;
+  }).join('');
+  const qs = Object.keys(D.quotes);
+  document.getElementById('quoteSel').innerHTML = qs.map(k => `<option value="${k}">${D.quotes[k].name} (${k})</option>`).join('');
+}
+
+function renderRel() {
+  const ind = document.getElementById('indSel').value;
+  const s = D.series[ind];
+  if (!s) return;
+  const q = D.quotes[s.quote];
+  const snap = D.snapshot.find(x => x.indicator===ind);
+  document.getElementById('relDesc').textContent = snap ? `当前 ${snap.value} ${snap.unit}｜历史分位 ${snap.pct}%（${snap.pos}）` : '';
+  // 按估值日期对齐点位
+  const qmap = {}; if (q) q.dates.forEach((d,i) => qmap[d]=q.close[i]);
+  const qd = s.dates.map(d => qmap[d] ?? null);
+  if (!relChart) relChart = echarts.init(document.getElementById('relChart'));
+  relChart.setOption({
+    tooltip:{trigger:'axis'}, legend:{data:['指数点位','估值(PE/PB)','等权值']},
+    grid:{left:60,right:60,top:36,bottom:60},
+    dataZoom:[{type:'inside'},{type:'slider',height:16,bottom:8}],
+    xAxis:{type:'category',data:s.dates},
+    yAxis:[{type:'value',name:'点位',scale:true},{type:'value',name:'估值',scale:true}],
+    series:[
+      {name:'指数点位',type:'line',data:qd,showSymbol:false,lineStyle:{color:'#dc2626',width:1.6},itemStyle:{color:'#dc2626'}},
+      {name:'估值(PE/PB)',type:'line',yAxisIndex:1,data:s.values,showSymbol:false,lineStyle:{color:'#2563eb',width:1.8},areaStyle:{color:'#2563eb',opacity:.06}},
+      {name:'等权值',type:'line',yAxisIndex:1,data:s.v2,showSymbol:false,lineStyle:{color:'#7c3aed',width:1,opacity:.5}},
+    ]
+  }, true);
+  // 散点：估值 vs 点位
+  const pts = s.dates.map((d,i) => qd[i]!=null && s.values[i]!=null ? [s.values[i], qd[i]] : null).filter(Boolean);
+  if (!scatterChart) scatterChart = echarts.init(document.getElementById('scatterChart'));
+  scatterChart.setOption({
+    tooltip:{trigger:'item',formatter:p=>`估值 ${p.value[0]}｜点位 ${p.value[1]}`},
+    grid:{left:60,right:30,top:20,bottom:40},
+    xAxis:{type:'value',name:'估值',scale:true}, yAxis:{type:'value',name:'点位',scale:true},
+    series:[{type:'scatter',data:pts,symbolSize:4,itemStyle:{color:'#2563eb',opacity:.5}}]
+  }, true);
+}
+
+function renderQuote() {
+  const sym = document.getElementById('quoteSel').value;
+  const q = D.quotes[sym]; if (!q) return;
+  if (!quoteChart) quoteChart = echarts.init(document.getElementById('quoteChart'));
+  quoteChart.setOption({
+    tooltip:{trigger:'axis'}, legend:{data:['收盘','成交量']},
+    grid:{left:60,right:70,top:36,bottom:60},
+    dataZoom:[{type:'inside'},{type:'slider',height:16,bottom:8}],
+    xAxis:{type:'category',data:q.dates},
+    yAxis:[{type:'value',name:'点位',scale:true},{type:'value',name:'成交量(亿)',scale:true}],
+    series:[
+      {name:'收盘',type:'line',data:q.close,showSymbol:false,lineStyle:{color:'#dc2626',width:1.5},areaStyle:{color:'#dc2626',opacity:.05}},
+      {name:'成交量',type:'bar',yAxisIndex:1,data:q.volume.map(v=>v==null?null:+(v/1e8).toFixed(2)),itemStyle:{color:'#94a3b8',opacity:.5}},
+    ]
+  }, true);
+}
+
+function renderActivity() {
+  const a = D.activity;
+  if (!a || !a.items.length) { document.getElementById('activity').innerHTML='<div class="muted-small">暂无情绪数据</div>'; return; }
+  document.getElementById('activity').innerHTML = `<div class="muted-small" style="margin-bottom:8px">统计时间 ${esc(a.date)}</div><div class="grid-v">` +
+    a.items.map(i=>`<div class="vcard"><div class="nm">${esc(i.item)}</div><div class="vl">${num(i.value,0)}</div></div>`).join('') + '</div>';
+}
+
+async function main() {
+  D = await getJSON('data/valuation.json');
+  document.getElementById('meta').textContent += `｜更新于 ${D.updated}`;
+  renderSeg(); renderSnapshots(); fillIndSel();
+  document.getElementById('filter').oninput = renderSnapshots;
+  document.getElementById('onlyExtreme').onchange = renderSnapshots;
+  document.getElementById('indSel').onchange = renderRel;
+  document.getElementById('quoteSel').onchange = renderQuote;
+  document.getElementById('btnLine').onclick = () => {
+    relMode='line'; document.getElementById('btnLine').classList.add('on'); document.getElementById('btnScatter').classList.remove('on');
+    document.getElementById('relChart').style.display='block'; document.getElementById('scatterChart').style.display='none'; relChart && relChart.resize();
+  };
+  document.getElementById('btnScatter').onclick = () => {
+    relMode='scatter'; document.getElementById('btnScatter').classList.add('on'); document.getElementById('btnLine').classList.remove('on');
+    document.getElementById('relChart').style.display='none'; document.getElementById('scatterChart').style.display='block'; scatterChart && scatterChart.resize();
+  };
+  renderRel(); renderQuote(); renderActivity();
+  window.addEventListener('resize', () => { relChart&&relChart.resize(); scatterChart&&scatterChart.resize(); quoteChart&&quoteChart.resize(); });
+}
+main().catch(e => document.body.insertAdjacentHTML('beforeend', `<div class="wrap"><div class="warn">加载失败：${e.message}（请通过本地 HTTP 服务访问）</div></div>`));
+initNav('valuation.html');
+</script>
+</body>
+</html>
