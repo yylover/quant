@@ -51,6 +51,13 @@ function famBadge(family) {
   return `<span class="badge" style="background:${c}">${esc(family)}</span>`;
 }
 
+/* 池内实际采用的策略（POOL_CHAMPS 按总收益选）与锦标赛冠军（收益/回撤比）口径不同，
+   两者不一致时补一个深色小标签，避免页面与实盘配置看起来打架 */
+function poolTag(r) {
+  if (!r || !r.pool_champ || r.pool_champ === r.winner) return "";
+  return ` <span class="badge" style="background:#0f766e" title="池内实际采用（按总收益冠军）">池内 ${esc(r.pool_champ)}</span>`;
+}
+
 /* 前端计算均线（对齐 ECharts category 轴，前置 null） */
 function sma(closes, n) {
   const out = new Array(closes.length).fill(null);

@@ -67,7 +67,7 @@
 
   <div class="note">⚠️ 信号在决策 bar 收盘产生、下一根 bar 开盘成交（图中标记画在决策 bar 上）；含手续费与 T+1。仅供研究学习，不构成投资建议。</div>
 </div>
-<script src="assets/app.js?v=20261207b"></script>
+<script src="assets/app.js?v=20261208a"></script>
 <script>
 initNav("symbols.html");
 
@@ -79,7 +79,7 @@ function renderHeader() {
   const rbad = D.risk ? ` ｜ 风险：${riskBadge(D.risk.cur.level)} ${bullBadge(D.risk.cur.bull)} ｜ 机会：${bottomBadge(D.risk.bottom ? D.risk.bottom.cur.level : 0)}` : "";
   document.getElementById("header").innerHTML = `
     <h1>${esc(D.name)} <small style="color:#6b7280;font-size:15px">${D.code} · ${D.kind}</small></h1>
-    <div class="sub">${D.first} ~ ${D.last}（${D.bars} 根 60min bar）｜ 冠军策略：${famBadge(FAMILY_OF[D.winner] || "")} ${D.winner}${rbad}</div>`;
+    <div class="sub">${D.first} ~ ${D.last}（${D.bars} 根 60min bar）｜ 冠军策略：${famBadge(FAMILY_OF[D.winner] || "")} ${D.winner}${rbad}${poolTag(D)}</div>`;
   document.getElementById("kpis").innerHTML = [
     ["买入持有", pct(D.bh)],
     ["冠军收益", pct(w.ret)],
@@ -191,7 +191,7 @@ function renderStratTable() {
       <td>${num(s.rdd)}</td><td>${s.trades_n}</td><td>${pct(s.win, 0)}</td><td>${num(s.sharpe)}</td></tr>`;
   }).join("");
   document.getElementById("stratSel").innerHTML = keys.map(k =>
-    `<option value="${k}" ${k === selected ? "selected" : ""}>${k}${k === D.winner ? "（冠军）" : ""}</option>`).join("");
+    `<option value="${k}" ${k === selected ? "selected" : ""}>${k}${k === D.winner ? "（冠军）" : ""}${k === D.pool_champ ? "（池内采用）" : ""}</option>`).join("");
   const s = D.strategies[selected];
   const buyN = s.buy_sell.filter(t => t[1] === "buy").length;
   document.getElementById("stratDesc").textContent =

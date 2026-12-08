@@ -1,18 +1,18 @@
 {
   "mode": "60min",
-  "bar_time": "2026-12-04 15:00:00",
+  "bar_time": "2026-12-07 15:00:00",
   "rows": [
     {
       "code": "sh.512760",
       "name": "芯片ETF国泰",
-      "champ": "redlow_60_150",
+      "champ": "ma55_rev",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 0.882,
+      "close": 0.857,
       "trail_stop": null,
       "action": "空仓",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     },
     {
       "code": "sh.513050",
@@ -20,35 +20,35 @@
       "champ": "bs_gate",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 0.842,
+      "close": 0.858,
       "trail_stop": null,
       "action": "空仓",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     },
     {
       "code": "sh.588000",
       "name": "科创50ETF华夏",
-      "champ": "vol_break_60",
+      "champ": "ma55_rev",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 1.442,
+      "close": 1.401,
       "trail_stop": null,
       "action": "空仓",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     },
     {
       "code": "sh.588170",
       "name": "科创半导体华夏",
-      "champ": "bs_gate",
-      "eff": 0.0,
-      "prev": 0.0,
-      "close": 0.792,
-      "trail_stop": null,
-      "action": "空仓",
+      "champ": "jq_mom",
+      "eff": 1.0,
+      "prev": 1.0,
+      "close": 0.773,
+      "trail_stop": 0.7198,
+      "action": "持有",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     },
     {
       "code": "sz.159558",
@@ -56,11 +56,11 @@
       "champ": "ma_wide_60_120",
       "eff": 1.0,
       "prev": 1.0,
-      "close": 0.901,
-      "trail_stop": 0.8664,
+      "close": 0.878,
+      "trail_stop": 0.8658,
       "action": "持有",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     },
     {
       "code": "sz.159952",
@@ -68,11 +68,11 @@
       "champ": "squeeze_20_60",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 1.44,
+      "close": 1.406,
       "trail_stop": null,
       "action": "空仓",
       "reason": "",
-      "bar_time": "2026-12-04 15:00:00"
+      "bar_time": "2026-12-07 15:00:00"
     }
   ]
 }

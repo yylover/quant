@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-08",
   "rows": [
     {
       "code": "sz.159558",
@@ -7,10 +7,10 @@
       "champ": "ma_wide_60_120",
       "eff": 1.0,
       "prev": 1.0,
-      "close": 0.901,
+      "close": 0.878,
       "action": "持有不动",
       "reason": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "code": "sz.159952",
@@ -18,21 +18,21 @@
       "champ": "squeeze_20_60",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 1.44,
+      "close": 1.406,
       "action": "空仓观望",
       "reason": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "code": "sh.512760",
       "name": "芯片ETF国泰",
-      "champ": "redlow_60_150",
+      "champ": "ma55_rev",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 0.882,
+      "close": 0.857,
       "action": "空仓观望",
       "reason": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "code": "sh.513050",
@@ -40,32 +40,32 @@
       "champ": "bs_gate",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 0.842,
+      "close": 0.858,
       "action": "空仓观望",
       "reason": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "code": "sh.588000",
       "name": "科创50ETF华夏",
-      "champ": "vol_break_60",
+      "champ": "ma55_rev",
       "eff": 0.0,
       "prev": 0.0,
-      "close": 1.442,
+      "close": 1.401,
       "action": "空仓观望",
       "reason": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "code": "sh.588170",
       "name": "科创半导体华夏",
-      "champ": "bs_gate",
-      "eff": 0.0,
-      "prev": 0.0,
-      "close": 0.792,
-      "action": "空仓观望",
-      "reason": "",
-      "date": "2026-12-04"
+      "champ": "jq_mom",
+      "eff": 1.0,
+      "prev": 1.0,
+      "close": 0.773,
+      "action": "持有不动",
+      "reason": "继续持有：score=+1.04，回撤未触止损",
+      "date": "2026-12-07"
     }
   ],
   "changed": []

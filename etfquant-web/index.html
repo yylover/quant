@@ -48,7 +48,7 @@
   <div class="note">⚠️ 仅供研究学习，不构成投资建议。数据通过 scripts/export_data.py 定期重新导出即可更新全站。</div>
 </div>
 <div class="footer">ETFOuant Web · 静态站 · 数据由 etfquant 项目导出</div>
-<script src="assets/app.js?v=20261207b"></script>
+<script src="assets/app.js?v=20261208a"></script>
 <script>
 initNav("index.html");
 
@@ -104,7 +104,7 @@ async function main() {
   const top = [...valid].sort((a, b) => b.excess - a.excess).slice(0, 12);
   document.querySelector("#topTable tbody").innerHTML = top.map(r => `
     <tr><td>${r.kind}</td><td>${r.code}</td><td class="l"><a href="symbol.html?code=${r.code}">${esc(r.name)}</a></td>
-    <td>${famBadge(FAMILY_OF[r.winner] || "")} <small>${r.winner}</small></td>
+    <td>${famBadge(FAMILY_OF[r.winner] || "")} <small>${r.winner}</small>${poolTag(r)}</td>
     <td>${pct(r.ret)}</td><td>${pct(r.bh)}</td><td><b>${pct(r.excess)}</b></td>
     <td>${pct(r.dd)}</td><td>${num(r.rdd)}</td>
     <td><a href="symbol.html?code=${r.code}">详情</a></td></tr>`).join("");

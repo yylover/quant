@@ -28,6 +28,13 @@ from etfquant.strategies.bs_gate.validate_pool import universe  # noqa: E402
 from etfquant.strategies.tournament.family import CANDIDATES, FamilyStrategy  # noqa: E402
 
 DATA = WEB_ROOT / "data"
+
+# 池内实际采用策略（与实盘配置同源，失败则留空不影响导出）
+try:
+    from etfquant.strategies.follow_pool.core import champ_map as _champ_map  # noqa: E402
+    _POOL_CHAMPS = _champ_map()
+except Exception:  # pragma: no cover
+    _POOL_CHAMPS = {}
 SYM_DIR = DATA / "symbols"
 CAP = 1_000_000
 MIN_BARS = 300
@@ -221,6 +228,10 @@ def export_symbol(code: str, name: str, kind: str) -> dict | None:
     summary = {"code": code, "name": name, "kind": kind, "winner": winner,
                "ret": w["ret"], "bh": doc["bh"], "excess": w["excess"],
                "dd": w["dd"], "rdd": w["rdd"], "trades": w["trades_n"]}
+    # 池内实际采用的策略（POOL_CHAMPS，按总收益选），与上面的 rdd 口径冠军可能不同
+    pc = _POOL_CHAMPS.get(code)
+    if pc:
+        summary["pool_champ"] = pc
     return doc, summary
 
 
