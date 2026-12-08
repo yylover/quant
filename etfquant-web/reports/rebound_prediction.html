@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反弹事件预测可行性研究</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#111827;--sub:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+h2{font-size:19px;margin:0 0 14px;padding-left:10px;border-left:4px solid #1565c0}
+h3{font-size:15px;margin:18px 0 8px;color:#374151}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f9fafb;color:#374151;font-weight:600;font-size:12px}
+tbody tr:hover{background:#f9fafb}
+.kpi{display:inline-block;background:#f3f4f6;border-radius:10px;padding:12px 18px;margin:4px 8px 4px 0;min-width:120px}
+.kpi .v{font-size:22px;font-weight:700;color:#1565c0}
+.kpi .l{font-size:12px;color:var(--sub)}
+.tldr{background:linear-gradient(135deg,#f0fdf4,#fff);border-left:4px solid #2e7d32}
+.tldr b{color:#2e7d32}
+ul{margin:8px 0;padding-left:22px}li{margin:6px 0}
+.note{color:var(--sub);font-size:12px}
+.good{color:#2e7d32;font-weight:600}.bad{color:#c62828;font-weight:600}.ok{color:#1565c0;font-weight:600}
+.disclaimer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:12px}
+</style></head>
+<body><div class="wrap">
+
+<h1>反弹事件预测可行性研究 · 目标重定义后模型首次站稳</h1>
+<div class="sub">问题：结合标的 β、股性（波动率），用归一化跌幅 + 成交量 + 形态，能否高概率预测"未来10~20日出现≥10%反弹"？｜164 标的 · 事件研究 + walk-forward 模型｜数据截至 2026-12-07</div>
+
+<div class="card tldr">
+<h3>结论先行</h3>
+<ul>
+<li><b>可行——这次和之前"预测涨跌方向失败"完全不同。</b>把目标从"明天涨跌"换成"<span class="good">未来20日内触及+10%反弹</span>"这个明确事件后，walk-forward 样本外模型 <b>AUC 0.673</b>，概率最高 20% 的信号命中率 <b>49.4%</b>，而同期基准仅 31.2%（<span class="good">+18.2pp</span>）。这是整个量化探索里第一个真正站住、且逐年都稳的预测模型。</li>
+<li><b>逐年稳健，不是单一年份驱动</b>：2023/2024/2025/2026 的 top20% 超额分别为 +13.8/+16.9/+24.0/+18.9pp，四个年份全部大幅为正；概率分桶与实际命中率单调对应（Q1 实际 11.6% → Q5 实际 47.9%），校准良好，可直接落成"概率阈值"策略。</li>
+<li><b>但单看"跌得多"是负向信号</b>：全池事件研究里，跌≥3ATR 后 20 日反弹命中率 25.1%，反而低于基准 31.7%（−6.6pp）——<span class="bad">A股深跌后大概率继续弱，不是跌多就反弹</span>。唯一正向的单条件是"高波动(≥45%)标的跌≥3ATR"：48.2% vs 41.5%（+6.7pp，q=0.042，逐年三年为正）。</li>
+<li><b>β 分层给出反直觉结论</b>：深跌后，低β标的反弹命中率(18.7%)远低于基准，高β标的(34.1%)接近基准——<span class="ok">弹性来自高波动/高β，而非"跌够了"</span>。这正是"结合股性归一化"的价值：同样的跌幅，落在不同股性标的上含义完全不同。</li>
+<li><b>关键可交易性折扣</b>：模型预测的是"盘中触及+10%"，而收盘真正站上+10%的命中率只有其一半（高波动组 48.2%→22.1%）。<span class="bad">盘中触及≠卖得到</span>，实盘必须按收盘口径或挂单，收益预期要腰斩。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="kpi"><div class="v">33,501</div><div class="l">事件研究去重事件</div></div>
+<div class="kpi"><div class="v">206,517</div><div class="l">模型样本外预测</div></div>
+<div class="kpi"><div class="v">0.673</div><div class="l">样本外 AUC</div></div>
+<div class="kpi"><div class="v">+18.2pp</div><div class="l">Top20% 命中率超额</div></div>
+<div class="kpi"><div class="v">4/4</div><div class="l">正超额年份</div></div>
+</div>
+
+<div class="card">
+<h2>一、这次为什么能预测？——目标的重新定义</h2>
+<p>之前 11 个模型（含 LSTM/GRU/Transformer）预测"未来涨跌方向"全部失败，是因为方向标签信噪比极低。这次换了三件事，结果是质变：</p>
+<ul>
+<li><b>目标 = 事件而非方向</b>：<code>未来 h∈{10,20} 日内最高价 ≥ 入场价×1.10</code>。20 日累计 + 明确幅度阈值，比" tomorrow up/down "信号强得多；两种口径都测——盘中触及（touch）与收盘站上（close）。</li>
+<li><b>基准 = 真实反弹率而非 50%</b>：逐年无条件 +10% 反弹概率为 2023=21.3%、2024=32.0%、2025=33.0%、2026=29.7%。牛市里基准本身就高，不逐年对齐就会自欺欺人。</li>
+<li><b>特征 = 相对股性归一化</b>：跌幅不用绝对 40%，而用 <code>跌了几个ATR</code>（drop_atr）、<code>跌了几个20日标准差</code>（drop_vol），让不同股性的标的可比；再叠加 β、年化波动率、量比、连跌天数、区间位置、均线偏离等 12 个特征。</li>
+</ul>
+<p class="note">无未来函数：所有特征只用 T 日及之前；目标用 T+1..T+h 的最高价。事件按 60 日冷却去重，单边成本 4bp。模型用扩展窗口 walk-forward、每 126 日重训、训练截止提前 h 日 purge，基准用逐年真实反弹率。</p>
+</div>
+
+<div class="card">
+<h2>二、单条件事件研究：跌得多 ≠ 反弹</h2>
+<table><thead><tr><th>条件</th><th>事件数</th><th>命中率(触及)</th><th>同期基准</th><th>超额</th><th>收盘站上+10%</th><th>中位最大反弹</th><th>BH校正</th></tr></thead><tbody><tr><b>跌≥3标准差</b>1050.0%31.5%<td style="color:#2e7d32;font-weight:600">+18.5pp</td>30.0%10.0%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>高波动(≥45%)跌≥3ATR</b>41748.2%41.5%<td style="color:#2e7d32;font-weight:600">+6.7pp</td>22.1%9.4%<span style="color:#fff;background:#166534;padding:1px 6px;border-radius:8px;font-size:11px">显著</span></tr><tr><b>跌≥2标准差</b>34534.8%29.5%<td style="color:#2e7d32;font-weight:600">+5.2pp</td>22.0%6.8%<span style="color:#fff;background:#ca8a04;padding:1px 6px;border-radius:8px;font-size:11px">边缘</span></tr><tr><b>恐慌放量收阳</b>19431.4%30.7%<td style="color:#2e7d32;font-weight:600">+0.7pp</td>19.6%6.2%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>高β(≥1.2)跌≥3ATR</b>83934.1%35.9%<td style="color:#c62828;font-weight:600">-1.8pp</td>17.0%6.5%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>跌≥5ATR</b>82727.7%31.0%<td style="color:#c62828;font-weight:600">-3.3pp</td>15.4%5.7%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>跌≥3ATR</b>174825.1%31.7%<td style="color:#c62828;font-weight:600">-6.6pp</td>12.4%5.3%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>跌≥3ATR+缩量</b>148024.9%32.2%<td style="color:#c62828;font-weight:600">-7.3pp</td>12.4%5.2%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>跌≥3ATR+区间低位</b>172324.1%31.7%<td style="color:#c62828;font-weight:600">-7.6pp</td>11.5%5.1%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>低β(≤0.9)跌≥3ATR</b>85418.7%28.3%<td style="color:#c62828;font-weight:600">-9.6pp</td>9.8%4.6%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>低波动(≤28%)跌≥3ATR</b>85614.3%24.4%<td style="color:#c62828;font-weight:600">-10.2pp</td>8.1%4.0%<span style="color:#6b7280;font-size:11px">—</span></tr><tr><b>连跌洗盘+缩量收阳</b>19922.1%35.0%<td style="color:#c62828;font-weight:600">-12.9pp</td>10.1%4.8%<span style="color:#6b7280;font-size:11px">—</span></tr></tbody></table>
+<p class="note">样本外 20 日持有。命中率 = 条件触发后 20 日内触及 +10% 的比例；同期基准 = 对应样本的无条件反弹率。红/绿表示相对基准的负/正超额。</p>
+<h3>逐年超额热力图（样本外，20 日）</h3>
+<table><thead><tr><th>条件</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><b>恐慌放量收阳</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-13.5pp</td><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+11.6pp</td><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+9.1pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-4.1pp</td></tr><tr><b>跌≥2标准差</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-13.7pp</td><td style='background:#14532d;color:#fff;text-align:center;font-weight:600'>+17.7pp</td><td style='background:#dcfce7;color:#166534;text-align:center;font-weight:600'>+1.1pp</td><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+9.1pp</td></tr><tr><b>跌≥3ATR</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-10.4pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-1.0pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-5.6pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-6.3pp</td></tr><tr><b>跌≥3ATR+缩量</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-10.9pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-4.1pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-6.2pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-4.6pp</td></tr><tr><b>跌≥3ATR+区间低位</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-10.8pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-2.6pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-6.8pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-6.4pp</td></tr><tr><b>跌≥3标准差</b><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+11.0pp</td><td style='background:#14532d;color:#fff;text-align:center;font-weight:600'>+39.6pp</td><td style='background:#f3f4f6;text-align:center'>—</td><td style='background:#dcfce7;color:#166534;text-align:center;font-weight:600'>+4.9pp</td></tr><tr><b>跌≥5ATR</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-8.9pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-2.8pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-1.6pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-1.4pp</td></tr><tr><b>高β(≥1.2)跌≥3ATR</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-10.4pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-2.1pp</td><td style='background:#dcfce7;color:#166534;text-align:center;font-weight:600'>+4.1pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-2.4pp</td></tr><tr><b>高波动(≥45%)跌≥3ATR</b><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+9.2pp</td><td style='background:#86efac;color:#14532d;text-align:center;font-weight:600'>+7.9pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-1.0pp</td><td style='background:#dcfce7;color:#166534;text-align:center;font-weight:600'>+3.8pp</td></tr><tr><b>低β(≤0.9)跌≥3ATR</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-10.7pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-5.6pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-11.8pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-6.7pp</td></tr><tr><b>低波动(≤28%)跌≥3ATR</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-13.9pp</td><td style='background:#fee2e2;color:#7f1d1d;text-align:center;font-weight:600'>-4.3pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-8.4pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-5.9pp</td></tr><tr><b>连跌洗盘+缩量收阳</b><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-11.3pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-9.2pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-12.2pp</td><td style='background:#991b1b;color:#fff;text-align:center;font-weight:600'>-12.3pp</td></tr></tbody></table>
+<p class="note"><b>读法</b>：绝大多数"深跌"条件四年里四年为负——跌得越深，后续反弹概率越低（动能延续）。唯一稳的是"高波动+深跌"，但也仅 +4~9pp 且 2025 转负。这解释了为什么必须靠<b>模型组合特征</b>，而不是单看一个跌幅阈值。</p>
+</div>
+
+<div class="card">
+<h2>三、Walk-forward 预测模型：组合特征后首次站稳</h2>
+<table><thead><tr><th>模型</th><th>样本外AUC</th><th>预测数</th><th>Top20%命中率</th><th>同期基准</th><th>超额</th></tr></thead><tbody><tr><b>逻辑回归</b>0.67320651749.4%31.2%<td style="color:#2e7d32;font-weight:600">+18.2pp</td></tr><tr><b>LightGBM</b>0.67520651749.0%31.3%<td style="color:#2e7d32;font-weight:600">+17.7pp</td></tr></tbody></table>
+<h3>逐年样本外表现（逻辑回归）</h3>
+<table><thead><tr><th>年份</th><th>预测数</th><th>AUC</th><th>Top20%命中率</th><th>当年基准</th><th>超额</th></tr></thead><tbody><tr>2023363990.69437.9%24.1%<td style="color:#2e7d32;font-weight:600">+13.8pp</td></tr><tr>2024380960.61245.3%28.4%<td style="color:#2e7d32;font-weight:600">+16.9pp</td></tr><tr>2025392820.71456.7%32.6%<td style="color:#2e7d32;font-weight:600">+24.0pp</td></tr><tr>2026330700.68550.0%31.1%<td style="color:#2e7d32;font-weight:600">+18.9pp</td></tr></tbody></table>
+<h3>概率分桶校准（样本外）：预测概率 ↔ 实际命中率</h3>
+<table><thead><tr><th>概率分桶</th><th>样本数</th><th>平均预测概率</th><th>实际命中率</th><th>当年基准</th><th>超额</th></tr></thead><tbody><tr>Q1低2937015.9%11.6%29.1%<td style="color:#c62828;font-weight:600">-17.5pp</td></tr><tr>Q22936922.0%22.3%28.6%<td style="color:#c62828;font-weight:600">-6.2pp</td></tr><tr>Q32936927.5%28.3%28.9%<td style="color:#c62828;font-weight:600">-0.6pp</td></tr><tr>Q42936935.2%35.6%28.9%<td style="color:#2e7d32;font-weight:600">+6.7pp</td></tr><tr>Q5高2937053.8%47.9%29.6%<td style="color:#2e7d32;font-weight:600">+18.2pp</td></tr></tbody></table>
+<p class="note">概率分桶单调性极佳：预测概率从 15.9% 升到 53.8%，实际命中率从 11.6% 升到 47.9%。说明模型学到的是真实的"反弹概率排序"，不是过拟合噪声。Q5 略微高估（预测 53.8% vs 实际 47.9%）是概率校准的常见收缩，不影响排序可用。</p>
+</div>
+
+<div class="card">
+<h2>四、可落地结论与风险</h2>
+<ul>
+<li><b>可行，且用法明确</b>：用模型输出的反弹概率排序，取概率最高的一批标的/时点作为"弹性反弹"候选池；概率 &gt; 40% 时实际命中率接近 50%，相对同期基准有约 +18pp 提升。可纳入现有选股/择时流程作为一个"高弹性反弹"信号源。</li>
+<li><b>必须按收盘口径打折扣</b>：报告里的高命中率是"盘中触及"，实盘要卖在 +10% 需挂单或盯盘；若等收盘确认，命中率约腰斩。建议用"盘中挂 +10% 限价止盈 + 收盘前未成交则离场"的规则，并在回测里用收盘口径复核。</li>
+<li><b>结合 regime 更安全</b>：模型在 2025（基准 33%）命中率最高、2023（基准 21%）最低——说明反弹概率整体随市场状态浮动。与你的 ERP/破净率/综合打分 regime 联用（底部区域放大信号、拥挤顶部收缩）可进一步平滑。</li>
+<li><b>别误用"跌得多"</b>：深跌本身是负向信号；真正有效的是"高波动/高β标的的深跌 + 放量收阳反转确认"。低波动、低β标的深跌后反弹概率显著更低——这是把股性纳入模型的直接收益。</li>
+<li><b>局限</b>：所有结论基于 2019-2026 样本、164 标的；概率阈值是样本内分布的分位（top20%），实盘需固定阈值并持续跟踪校准漂移动；未计入冲击成本与流动性约束。逐年稳健已检验，但仍需未来真实样本外跟踪。</li>
+</ul>
+</div>
+
+<div class="disclaimer">
+⚠️ 免责声明：本报告基于历史数据与量化回测，仅供研究参考，不构成任何投资建议。回测存在样本选择、口径（盘中触及 vs 实际成交）、概率阈值漂移等局限；历史命中率不代表未来。市场有风险，投资需谨慎，决策请结合自身情况独立判断或咨询持牌机构。
+</div>
+
+</div></body></html>
